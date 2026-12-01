@@ -13,7 +13,7 @@
         <bpmnos:attributes>
           <bpmnos:attribute id="Timestamp" type="decimal" name="timestamp" objective="minimize" weight="1" />
           <bpmnos:attribute id="Origin" type="string" name="origin" />
-          <bpmnos:attribute id="Locations" type="string[]" name="locations" />
+          <bpmnos:attribute id="Locations" type="string[]" name="locations" immutable="true" />
         </bpmnos:attributes>
       </bpmnos:status>
     </bpmn2:extensionElements>
