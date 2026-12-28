@@ -126,7 +126,8 @@ $(function(){initNavTree('Number_8h.html','',''); });
   <div class="headertitle"><div class="title">Number.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;cnl/scaled_integer.h&gt;</code><br />
+<div class="textblock"><code>#include &lt;cnl/rounding_integer.h&gt;</code><br />
+<code>#include &lt;cnl/scaled_integer.h&gt;</code><br />
 <code>#include &lt;limits&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;type_traits&gt;</code><br />
@@ -135,11 +136,14 @@ $(function(){initNavTree('Number_8h.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:cnl_3A_3Ascale_3C-BPMNOS_5FNUMBER_5FSCALE_2C_2010_2C_20rounding_5Finteger_3C_20BPMNOS_5FNUMBER_5FREP_2C_20RoundingTag_20_3E_20_3E" id="r_cnl_3A_3Ascale_3C-BPMNOS_5FNUMBER_5FSCALE_2C_2010_2C_20rounding_5Finteger_3C_20BPMNOS_5FNUMBER_5FREP_2C_20RoundingTag_20_3E_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcnl_1_1scale_3-BPMNOS__NUMBER__SCALE_00_0110_00_01rounding__integer_3_01BPMNOS__NUMBER__REP_00_01RoundingTag_01_4_01_4.html">cnl::scale&lt;-BPMNOS_NUMBER_SCALE, 10, rounding_integer&lt; BPMNOS_NUMBER_REP, RoundingTag &gt; &gt;</a></td></tr>
+<tr class="memitem:cnl_3A_3Aconvert_5Foperator_3C_20nearest_5Frounding_5Ftag_2C_20_5Fimpl_3A_3Anative_5Ftag_2C_20BPMNOS_5FNUMBER_5FREP_2C_20double_20_3E" id="r_cnl_3A_3Aconvert_5Foperator_3C_20nearest_5Frounding_5Ftag_2C_20_5Fimpl_3A_3Anative_5Ftag_2C_20BPMNOS_5FNUMBER_5FREP_2C_20double_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcnl_1_1convert__operator_3_01nearest__rounding__tag_00_01__impl_1_1native__tag_00_01BPMNOS__NUMBER__REP_00_01double_01_4.html">cnl::convert_operator&lt; nearest_rounding_tag, _impl::native_tag, BPMNOS_NUMBER_REP, double &gt;</a></td></tr>
 <tr class="memitem:std_3A_3Ahash_3C_20BPMNOS_5FNUMBER_5FTYPE_20_3E" id="r_std_3A_3Ahash_3C_20BPMNOS_5FNUMBER_5FTYPE_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structstd_1_1hash_3_01BPMNOS__NUMBER__TYPE_01_4.html">std::hash&lt; BPMNOS_NUMBER_TYPE &gt;</a></td></tr>
 <tr class="memitem:std_3A_3Ahash_3C_20const_20BPMNOS_5FNUMBER_5FTYPE_20_3E" id="r_std_3A_3Ahash_3C_20const_20BPMNOS_5FNUMBER_5FTYPE_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structstd_1_1hash_3_01const_01BPMNOS__NUMBER__TYPE_01_4.html">std::hash&lt; const BPMNOS_NUMBER_TYPE &gt;</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
+<tr class="memitem:cnl" id="r_cnl"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacecnl.html">cnl</a></td></tr>
 <tr class="memitem:std" id="r_std"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacestd.html">std</a></td></tr>
 <tr class="memdesc:namespacestd"><td class="mdescLeft">&#160;</td><td class="mdescRight">STL namespace. <br /></td></tr>
 <tr class="memitem:BPMNOS" id="r_BPMNOS"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBPMNOS.html">BPMNOS</a></td></tr>
@@ -148,8 +152,10 @@ Namespaces</h2></td></tr>
 Macros</h2></td></tr>
 <tr class="memitem:ab486aed0519703d6ef82b701072e09bd" id="r_ab486aed0519703d6ef82b701072e09bd"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab486aed0519703d6ef82b701072e09bd">BPMNOS_NUMBER_REP</a>&#160;&#160;&#160;int64_t</td></tr>
 <tr class="memitem:a0a54572729c7428ed52eeaf6ba9f26b6" id="r_a0a54572729c7428ed52eeaf6ba9f26b6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a54572729c7428ed52eeaf6ba9f26b6">BPMNOS_NUMBER_SCALE</a>&#160;&#160;&#160;6</td></tr>
-<tr class="memitem:ac15f81dfc09860464f495814b954da61" id="r_ac15f81dfc09860464f495814b954da61"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a>&#160;&#160;&#160;cnl::scaled_integer&lt; <a class="el" href="#ab486aed0519703d6ef82b701072e09bd">BPMNOS_NUMBER_REP</a>, cnl::power&lt;-<a class="el" href="#a0a54572729c7428ed52eeaf6ba9f26b6">BPMNOS_NUMBER_SCALE</a>,10&gt; &gt;</td></tr>
-<tr class="memitem:aa7fe39708c5a78e837a239f861de5816" id="r_aa7fe39708c5a78e837a239f861de5816"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7fe39708c5a78e837a239f861de5816">BPMNOS_NUMBER_PRECISION</a>&#160;&#160;&#160;1e-6</td></tr>
+<tr class="memitem:ac15f81dfc09860464f495814b954da61" id="r_ac15f81dfc09860464f495814b954da61"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a>&#160;&#160;&#160;cnl::scaled_integer&lt; cnl::rounding_integer&lt; <a class="el" href="#ab486aed0519703d6ef82b701072e09bd">BPMNOS_NUMBER_REP</a>, cnl::nearest_rounding_tag &gt;, cnl::power&lt;-<a class="el" href="#a0a54572729c7428ed52eeaf6ba9f26b6">BPMNOS_NUMBER_SCALE</a>,10&gt; &gt;</td></tr>
+<tr class="memitem:a4b850dd89a33553c8b2a4b8f9f9f0110" id="r_a4b850dd89a33553c8b2a4b8f9f9f0110"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b850dd89a33553c8b2a4b8f9f9f0110">BPMNOS_NUMBER_POWER</a>(scale)</td></tr>
+<tr class="memitem:a8aa1542db00469fbed4c8dfb3c9bb8c1" id="r_a8aa1542db00469fbed4c8dfb3c9bb8c1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8aa1542db00469fbed4c8dfb3c9bb8c1">BPMNOS_NUMBER_PRECISION_OF</a>(scale)</td></tr>
+<tr class="memitem:aa7fe39708c5a78e837a239f861de5816" id="r_aa7fe39708c5a78e837a239f861de5816"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7fe39708c5a78e837a239f861de5816">BPMNOS_NUMBER_PRECISION</a>&#160;&#160;&#160;<a class="el" href="#a8aa1542db00469fbed4c8dfb3c9bb8c1">BPMNOS_NUMBER_PRECISION_OF</a>(<a class="el" href="#a0a54572729c7428ed52eeaf6ba9f26b6">BPMNOS_NUMBER_SCALE</a>)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -163,6 +169,26 @@ Functions</h2></td></tr>
 <tr class="memdesc:afda4d100d37d8c7e2f324670fad0c139"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a double to a string without trailing zeros after the decimal point.  <br /></td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="a4b850dd89a33553c8b2a4b8f9f9f0110" name="a4b850dd89a33553c8b2a4b8f9f9f0110"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b850dd89a33553c8b2a4b8f9f9f0110">&#9670;&#160;</a></span>BPMNOS_NUMBER_POWER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BPMNOS_NUMBER_POWER</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>scale</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">1e-##scale</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="Number_8h_source.html#l00019">19</a> of file <a class="el" href="Number_8h_source.html">Number.h</a>.</p>
+
+</div>
+</div>
 <a id="aa7fe39708c5a78e837a239f861de5816" name="aa7fe39708c5a78e837a239f861de5816"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa7fe39708c5a78e837a239f861de5816">&#9670;&#160;</a></span>BPMNOS_NUMBER_PRECISION</h2>
 
@@ -170,12 +196,33 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define BPMNOS_NUMBER_PRECISION&#160;&#160;&#160;1e-6</td>
+          <td class="memname">#define BPMNOS_NUMBER_PRECISION&#160;&#160;&#160;<a class="el" href="#a8aa1542db00469fbed4c8dfb3c9bb8c1">BPMNOS_NUMBER_PRECISION_OF</a>(<a class="el" href="#a0a54572729c7428ed52eeaf6ba9f26b6">BPMNOS_NUMBER_SCALE</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Number_8h_source.html#l00017">17</a> of file <a class="el" href="Number_8h_source.html">Number.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Number_8h_source.html#l00021">21</a> of file <a class="el" href="Number_8h_source.html">Number.h</a>.</p>
+
+</div>
+</div>
+<a id="a8aa1542db00469fbed4c8dfb3c9bb8c1" name="a8aa1542db00469fbed4c8dfb3c9bb8c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8aa1542db00469fbed4c8dfb3c9bb8c1">&#9670;&#160;</a></span>BPMNOS_NUMBER_PRECISION_OF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BPMNOS_NUMBER_PRECISION_OF</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>scale</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a4b850dd89a33553c8b2a4b8f9f9f0110">BPMNOS_NUMBER_POWER</a>(scale)</div>
+<div class="ttc" id="aNumber_8h_html_a4b850dd89a33553c8b2a4b8f9f9f0110"><div class="ttname"><a href="#a4b850dd89a33553c8b2a4b8f9f9f0110">BPMNOS_NUMBER_POWER</a></div><div class="ttdeci">#define BPMNOS_NUMBER_POWER(scale)</div><div class="ttdef"><b>Definition</b> <a href="Number_8h_source.html#l00019">Number.h:19</a></div></div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="Number_8h_source.html#l00020">20</a> of file <a class="el" href="Number_8h_source.html">Number.h</a>.</p>
 
 </div>
 </div>
@@ -191,7 +238,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Number_8h_source.html#l00014">14</a> of file <a class="el" href="Number_8h_source.html">Number.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Number_8h_source.html#l00015">15</a> of file <a class="el" href="Number_8h_source.html">Number.h</a>.</p>
 
 </div>
 </div>
@@ -207,7 +254,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Number_8h_source.html#l00015">15</a> of file <a class="el" href="Number_8h_source.html">Number.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Number_8h_source.html#l00016">16</a> of file <a class="el" href="Number_8h_source.html">Number.h</a>.</p>
 
 </div>
 </div>
@@ -218,12 +265,12 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define BPMNOS_NUMBER_TYPE&#160;&#160;&#160;cnl::scaled_integer&lt; <a class="el" href="#ab486aed0519703d6ef82b701072e09bd">BPMNOS_NUMBER_REP</a>, cnl::power&lt;-<a class="el" href="#a0a54572729c7428ed52eeaf6ba9f26b6">BPMNOS_NUMBER_SCALE</a>,10&gt; &gt;</td>
+          <td class="memname">#define BPMNOS_NUMBER_TYPE&#160;&#160;&#160;cnl::scaled_integer&lt; cnl::rounding_integer&lt; <a class="el" href="#ab486aed0519703d6ef82b701072e09bd">BPMNOS_NUMBER_REP</a>, cnl::nearest_rounding_tag &gt;, cnl::power&lt;-<a class="el" href="#a0a54572729c7428ed52eeaf6ba9f26b6">BPMNOS_NUMBER_SCALE</a>,10&gt; &gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Number_8h_source.html#l00016">16</a> of file <a class="el" href="Number_8h_source.html">Number.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Number_8h_source.html#l00017">17</a> of file <a class="el" href="Number_8h_source.html">Number.h</a>.</p>
 
 </div>
 </div>

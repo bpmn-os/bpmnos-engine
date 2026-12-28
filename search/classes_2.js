@@ -44,10 +44,11 @@ var searchData=
   ['conversationassociation_41',['conversationAssociation',['https://bpmn-os.github.io/bpmnpp/classXML_1_1bpmn_1_1conversationAssociation.html',1,'XML::bpmn']]],
   ['conversationlink_42',['conversationLink',['https://bpmn-os.github.io/bpmnpp/classXML_1_1bpmn_1_1conversationLink.html',1,'XML::bpmn']]],
   ['conversationnode_43',['conversationNode',['https://bpmn-os.github.io/bpmnpp/classXML_1_1bpmn_1_1conversationNode.html',1,'XML::bpmn']]],
-  ['correlationkey_44',['correlationKey',['https://bpmn-os.github.io/bpmnpp/classXML_1_1bpmn_1_1correlationKey.html',1,'XML::bpmn']]],
-  ['correlationproperty_45',['correlationProperty',['https://bpmn-os.github.io/bpmnpp/classXML_1_1bpmn_1_1correlationProperty.html',1,'XML::bpmn']]],
-  ['correlationpropertybinding_46',['correlationPropertyBinding',['https://bpmn-os.github.io/bpmnpp/classXML_1_1bpmn_1_1correlationPropertyBinding.html',1,'XML::bpmn']]],
-  ['correlationpropertyretrievalexpression_47',['correlationPropertyRetrievalExpression',['https://bpmn-os.github.io/bpmnpp/classXML_1_1bpmn_1_1correlationPropertyRetrievalExpression.html',1,'XML::bpmn']]],
-  ['correlationsubscription_48',['correlationSubscription',['https://bpmn-os.github.io/bpmnpp/classXML_1_1bpmn_1_1correlationSubscription.html',1,'XML::bpmn']]],
-  ['csvreader_49',['CSVReader',['../classBPMNOS_1_1CSVReader.html',1,'BPMNOS']]]
+  ['convert_5foperator_3c_20nearest_5frounding_5ftag_2c_20_5fimpl_3a_3anative_5ftag_2c_20bpmnos_5fnumber_5frep_2c_20double_20_3e_44',['convert_operator&lt; nearest_rounding_tag, _impl::native_tag, BPMNOS_NUMBER_REP, double &gt;',['../structcnl_1_1convert__operator_3_01nearest__rounding__tag_00_01__impl_1_1native__tag_00_01BPMNOS__NUMBER__REP_00_01double_01_4.html',1,'cnl']]],
+  ['correlationkey_45',['correlationKey',['https://bpmn-os.github.io/bpmnpp/classXML_1_1bpmn_1_1correlationKey.html',1,'XML::bpmn']]],
+  ['correlationproperty_46',['correlationProperty',['https://bpmn-os.github.io/bpmnpp/classXML_1_1bpmn_1_1correlationProperty.html',1,'XML::bpmn']]],
+  ['correlationpropertybinding_47',['correlationPropertyBinding',['https://bpmn-os.github.io/bpmnpp/classXML_1_1bpmn_1_1correlationPropertyBinding.html',1,'XML::bpmn']]],
+  ['correlationpropertyretrievalexpression_48',['correlationPropertyRetrievalExpression',['https://bpmn-os.github.io/bpmnpp/classXML_1_1bpmn_1_1correlationPropertyRetrievalExpression.html',1,'XML::bpmn']]],
+  ['correlationsubscription_49',['correlationSubscription',['https://bpmn-os.github.io/bpmnpp/classXML_1_1bpmn_1_1correlationSubscription.html',1,'XML::bpmn']]],
+  ['csvreader_50',['CSVReader',['../classBPMNOS_1_1CSVReader.html',1,'BPMNOS']]]
 ];

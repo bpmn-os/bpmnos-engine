@@ -191,7 +191,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ac3147cf798e5f6781980bd6187e84419" id="r_ac3147cf798e5f6781980bd6187e84419"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a1d48010757e20edcdc3786ddeeb53bc7">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3147cf798e5f6781980bd6187e84419">to_value</a> (std::optional&lt; double &gt; result)</td></tr>
 <tr class="memdesc:ac3147cf798e5f6781980bd6187e84419"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the result of an evaluated expression to a value, keeping an absent result absent.  <br /></td></tr>
 <tr class="memitem:a818d718210ee16bb6de5f81a504fa2c8" id="r_a818d718210ee16bb6de5f81a504fa2c8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a6ba3ea22499481d120e383529198d598">number</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a818d718210ee16bb6de5f81a504fa2c8">cast</a> (double value, const <a class="el" href="#abd0d3034519d54779b4df3e9754cd681">ValueType</a> &amp;type)</td></tr>
-<tr class="memdesc:a818d718210ee16bb6de5f81a504fa2c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Casts a number to a single value of the given type as in C++: to an integer by truncation towards zero, to a boolean as 1 for every number but 0, and to a decimal or string unchanged.  <br /></td></tr>
+<tr class="memdesc:a818d718210ee16bb6de5f81a504fa2c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Casts a number to a single value of the given type as in C++: to an integer by truncation towards zero, to a boolean as 1 for every number but 0, and to a decimal or string by rounding to the nearest number.  <br /></td></tr>
 <tr class="memitem:a269154d20cdd420046fe720f2a988566" id="r_a269154d20cdd420046fe720f2a988566"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a269154d20cdd420046fe720f2a988566">to_string</a> (<a class="el" href="#a6ba3ea22499481d120e383529198d598">number</a> numberValue, const <a class="el" href="#abd0d3034519d54779b4df3e9754cd681">ValueType</a> &amp;type)</td></tr>
 <tr class="memdesc:a269154d20cdd420046fe720f2a988566"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a number to the text of a value of the given type, a decimal always being written with a decimal point, <span class="tt">1.0</span> rather than <span class="tt">1</span>, so that the text is read back as a value of the same type.  <br /></td></tr>
 <tr class="memitem:afda4d100d37d8c7e2f324670fad0c139" id="r_afda4d100d37d8c7e2f324670fad0c139"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afda4d100d37d8c7e2f324670fad0c139">to_string</a> (double value)</td></tr>
@@ -223,7 +223,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Number_8h_source.html#l00052">52</a> of file <a class="el" href="Number_8h_source.html">Number.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Number_8h_source.html#l00085">85</a> of file <a class="el" href="Number_8h_source.html">Number.h</a>.</p>
 
 </div>
 </div>
@@ -555,7 +555,7 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>An expression is evaluated at the precision of a double, whereas a value is a number, so a result that becomes a value is converted here. The conversion loses precision and is therefore asked for rather than done on the way out of the evaluation, so that a caller deriving further values from a result — the discretizer of a choice being the one that does — keeps the precision it was evaluated at. </p>
+<p>An expression is evaluated at the precision of a double, whereas a value is a number, so a result that becomes a value is converted here, to the nearest number. The conversion loses precision and is therefore asked for rather than done on the way out of the evaluation, so that a caller deriving further values from a result — the discretizer of a choice being the one that does — keeps the precision it was evaluated at. </p>
 
 <p class="definition">Definition at line <a class="el" href="Number_8cpp_source.html#l00082">82</a> of file <a class="el" href="Number_8cpp_source.html">Number.cpp</a>.</p>
 

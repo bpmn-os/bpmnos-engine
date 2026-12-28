@@ -1,0 +1,4 @@
+var structcnl_1_1convert__operator_3_01nearest__rounding__tag_00_01__impl_1_1native__tag_00_01BPMNOS__NUMBER__REP_00_01double_01_4 =
+[
+    [ "operator()", "structcnl_1_1convert__operator_3_01nearest__rounding__tag_00_01__impl_1_1native__tag_00_01BPMNOS__NUMBER__REP_00_01double_01_4.html#a753ffb91ea8731f6889b04499394503a", null ]
+];

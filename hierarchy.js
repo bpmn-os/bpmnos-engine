@@ -12,6 +12,7 @@ var hierarchy =
     [ "BPMNOS::Execution::GreedyController::Config", "structBPMNOS_1_1Execution_1_1GreedyController_1_1Config.html", null ],
     [ "BPMNOS::Execution::Recorder::Config", "structBPMNOS_1_1Execution_1_1Recorder_1_1Config.html", null ],
     [ "BPMNOS::Execution::Content", "structBPMNOS_1_1Execution_1_1Content.html", null ],
+    [ "cnl::convert_operator&lt; nearest_rounding_tag, _impl::native_tag, BPMNOS_NUMBER_REP, double &gt;", "structcnl_1_1convert__operator_3_01nearest__rounding__tag_00_01__impl_1_1native__tag_00_01BPMNOS__NUMBER__REP_00_01double_01_4.html", null ],
     [ "BPMNOS::CSVReader", "classBPMNOS_1_1CSVReader.html", null ],
     [ "BPMNOS::Data", "structBPMNOS_1_1Data.html", null ],
     [ "BPMNOS::Model::Deferral", "classBPMNOS_1_1Model_1_1Deferral.html", null ],
@@ -189,6 +190,7 @@ var hierarchy =
     [ "BPMNOS::Execution::RandomDistributionFactory", "classBPMNOS_1_1Execution_1_1RandomDistributionFactory.html", null ],
     [ "BPMNOS::Model::Restriction", "classBPMNOS_1_1Model_1_1Restriction.html", null ],
     [ "BPMNOS::Execution::InstanceDataReader::Row", "structBPMNOS_1_1Execution_1_1InstanceDataReader_1_1Row.html", null ],
+    [ "cnl::scale&lt;-BPMNOS_NUMBER_SCALE, 10, rounding_integer&lt; BPMNOS_NUMBER_REP, RoundingTag &gt; &gt;", "structcnl_1_1scale_3-BPMNOS__NUMBER__SCALE_00_0110_00_01rounding__integer_3_01BPMNOS__NUMBER__REP_00_01RoundingTag_01_4_01_4.html", null ],
     [ "BPMNOS::Execution::Scenario", "classBPMNOS_1_1Execution_1_1Scenario.html", [
       [ "BPMNOS::Execution::StaticDataProvider::Scenario", "classBPMNOS_1_1Execution_1_1StaticDataProvider_1_1Scenario.html", [
         [ "BPMNOS::Execution::StochasticDataProvider::Scenario", "classBPMNOS_1_1Execution_1_1StochasticDataProvider_1_1Scenario.html", null ]

@@ -1,0 +1,4 @@
+var structcnl_1_1scale_3_BPMNOS__NUMBER__SCALE_00_0110_00_01rounding__integer_3_01BPMNOS__NUMBER__REP_00_01RoundingTag_01_4_01_4 =
+[
+    [ "operator()", "structcnl_1_1scale_3-BPMNOS__NUMBER__SCALE_00_0110_00_01rounding__integer_3_01BPMNOS__NUMBER__REP_00_01RoundingTag_01_4_01_4.html#acc17d7967462c2d89651a6ebc88c2205", null ]
+];

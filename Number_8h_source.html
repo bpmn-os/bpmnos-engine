@@ -129,85 +129,133 @@ $(function(){initNavTree('Number_8h_source.html','',''); });
 <a href="Number_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef BPMNOS_Number_H</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define BPMNOS_Number_H</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;cnl/scaled_integer.h&gt;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;limits&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">//#define BPMNOS_NUMBER_TYPE double</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">//scaled_integer&lt; int32_t, power&lt;-3,10&gt; &gt; has max: 2.1 million, and precision: 0.001</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">//scaled_integer&lt; int64_t, power&lt;-6,10&gt; &gt; has max: 9.2 trillion, and precision: 0.000001    </span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>         </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="Number_8h.html#ab486aed0519703d6ef82b701072e09bd">   14</a></span><span class="preprocessor">#define BPMNOS_NUMBER_REP int64_t</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="Number_8h.html#a0a54572729c7428ed52eeaf6ba9f26b6">   15</a></span><span class="preprocessor">#define BPMNOS_NUMBER_SCALE 6</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">   16</a></span><span class="preprocessor">#define BPMNOS_NUMBER_TYPE cnl::scaled_integer&lt; BPMNOS_NUMBER_REP, cnl::power&lt;-BPMNOS_NUMBER_SCALE,10&gt; &gt;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="Number_8h.html#aa7fe39708c5a78e837a239f861de5816">   17</a></span><span class="preprocessor">#define BPMNOS_NUMBER_PRECISION 1e-6</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">// Specialize std::hash for BPMNOS_NUMBER_TYPE</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacestd.html">std</a> {</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="keyword">template</span> &lt;&gt;</div>
-<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structstd_1_1hash_3_01BPMNOS__NUMBER__TYPE_01_4.html">   23</a></span>  <span class="keyword">struct </span>hash&lt;<a class="code hl_define" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a>&gt; {</div>
-<div class="foldopen" id="foldopen00024" data-start="{" data-end="}">
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structstd_1_1hash_3_01BPMNOS__NUMBER__TYPE_01_4.html#ae7a7d2537370e57b7514ecbed40906ab">   24</a></span>    std::size_t <a class="code hl_function" href="structstd_1_1hash_3_01BPMNOS__NUMBER__TYPE_01_4.html#ae7a7d2537370e57b7514ecbed40906ab">operator()</a>(<span class="keyword">const</span> <a class="code hl_define" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a>&amp; value)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>      <span class="comment">// Hash the underlying value</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>      <span class="keywordflow">return</span> std::hash&lt;BPMNOS_NUMBER_REP&gt;()(cnl::unwrap(value));</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    }</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;cnl/rounding_integer.h&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;cnl/scaled_integer.h&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;limits&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">//#define BPMNOS_NUMBER_TYPE double</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">//scaled_integer&lt; int32_t, power&lt;-3,10&gt; &gt; has max: 2.1 million, and precision: 0.001</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">//scaled_integer&lt; int64_t, power&lt;-6,10&gt; &gt; has max: 9.2 trillion, and precision: 0.000001    </span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>         </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="Number_8h.html#ab486aed0519703d6ef82b701072e09bd">   15</a></span><span class="preprocessor">#define BPMNOS_NUMBER_REP int64_t</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="Number_8h.html#a0a54572729c7428ed52eeaf6ba9f26b6">   16</a></span><span class="preprocessor">#define BPMNOS_NUMBER_SCALE 6</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">   17</a></span><span class="preprocessor">#define BPMNOS_NUMBER_TYPE cnl::scaled_integer&lt; cnl::rounding_integer&lt; BPMNOS_NUMBER_REP, cnl::nearest_rounding_tag &gt;, cnl::power&lt;-BPMNOS_NUMBER_SCALE,10&gt; &gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">// The precision is the literal 1e-&lt;scale&gt;, the scale being expanded before it is appended</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="Number_8h.html#a4b850dd89a33553c8b2a4b8f9f9f0110">   19</a></span><span class="preprocessor">#define BPMNOS_NUMBER_POWER(scale) 1e-##scale</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="Number_8h.html#a8aa1542db00469fbed4c8dfb3c9bb8c1">   20</a></span><span class="preprocessor">#define BPMNOS_NUMBER_PRECISION_OF(scale) BPMNOS_NUMBER_POWER(scale)</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="Number_8h.html#aa7fe39708c5a78e837a239f861de5816">   21</a></span><span class="preprocessor">#define BPMNOS_NUMBER_PRECISION BPMNOS_NUMBER_PRECISION_OF(BPMNOS_NUMBER_SCALE)</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">// Specialize cnl::scale for the conversion of BPMNOS_NUMBER_TYPE to an integer, which cnl does not provide for a</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">// rounding integer. A floating point value is rounded to the nearest number, whereas a number is converted to an</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">// integer by truncation towards zero. The conversion is given for every rounding tag, as cnl writes a number to a</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">// stream with another tag than it is stored with.</span></div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="}">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="namespacecnl.html">   27</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacecnl.html">cnl</a> {</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <span class="keyword">template</span> &lt;<span class="keyword">class</span> RoundingTag&gt;</div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structcnl_1_1scale_3-BPMNOS__NUMBER__SCALE_00_0110_00_01rounding__integer_3_01BPMNOS__NUMBER__REP_00_01RoundingTag_01_4_01_4.html">   29</a></span>  <span class="keyword">struct </span>scale&lt;-<a class="code hl_define" href="Number_8h.html#a0a54572729c7428ed52eeaf6ba9f26b6">BPMNOS_NUMBER_SCALE</a>, 10, rounding_integer&lt; <a class="code hl_define" href="Number_8h.html#ab486aed0519703d6ef82b701072e09bd">BPMNOS_NUMBER_REP</a>, RoundingTag &gt;&gt; {</div>
+<div class="foldopen" id="foldopen00030" data-start="{" data-end="}">
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structcnl_1_1scale_3-BPMNOS__NUMBER__SCALE_00_0110_00_01rounding__integer_3_01BPMNOS__NUMBER__REP_00_01RoundingTag_01_4_01_4.html#acc17d7967462c2d89651a6ebc88c2205">   30</a></span>    <span class="keyword">constexpr</span> <a class="code hl_define" href="Number_8h.html#ab486aed0519703d6ef82b701072e09bd">BPMNOS_NUMBER_REP</a> <a class="code hl_function" href="structcnl_1_1scale_3-BPMNOS__NUMBER__SCALE_00_0110_00_01rounding__integer_3_01BPMNOS__NUMBER__REP_00_01RoundingTag_01_4_01_4.html#acc17d7967462c2d89651a6ebc88c2205">operator()</a>(<span class="keyword">const</span> rounding_integer&lt; BPMNOS_NUMBER_REP, RoundingTag &gt;&amp; value)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>      <a class="code hl_define" href="Number_8h.html#ab486aed0519703d6ef82b701072e09bd">BPMNOS_NUMBER_REP</a> divisor = 1;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>      <span class="keywordflow">for</span> ( <span class="keywordtype">int</span> i = 0; i &lt; <a class="code hl_define" href="Number_8h.html#a0a54572729c7428ed52eeaf6ba9f26b6">BPMNOS_NUMBER_SCALE</a>; i++ ) {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        divisor *= 10;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>      }</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>      <span class="keywordflow">return</span> unwrap(value) / divisor;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    }</div>
 </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  };</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  };</div>
 </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="keyword">template</span> &lt;&gt;</div>
-<div class="foldopen" id="foldopen00031" data-start="{" data-end="};">
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structstd_1_1hash_3_01const_01BPMNOS__NUMBER__TYPE_01_4.html">   31</a></span>  <span class="keyword">struct </span>hash&lt;const <a class="code hl_define" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a>&gt; {</div>
-<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structstd_1_1hash_3_01const_01BPMNOS__NUMBER__TYPE_01_4.html#a4106c60deb7052095f8fcfb004554f42">   32</a></span>    std::size_t <a class="code hl_function" href="structstd_1_1hash_3_01const_01BPMNOS__NUMBER__TYPE_01_4.html#a4106c60deb7052095f8fcfb004554f42">operator()</a>(<span class="keyword">const</span> <a class="code hl_define" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a>&amp; value)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>      <span class="comment">// Hash the underlying value</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>      <span class="keywordflow">return</span> std::hash&lt;BPMNOS_NUMBER_REP&gt;()(cnl::unwrap(value));</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    }</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>}</div>
 </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  };</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">// Specialize cnl::convert_operator for the rounding of a double to the nearest integer, which cnl computes in the</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment">// slower long double. A half is rounded away from zero. The largest double below 0.5 is added instead of 0.5, as the</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment">// sum with 0.5 may itself be rounded up to the next integer.</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacecnl.html">cnl</a> {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  <span class="keyword">template</span> &lt;&gt;</div>
+<div class="foldopen" id="foldopen00045" data-start="{" data-end="};">
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structcnl_1_1convert__operator_3_01nearest__rounding__tag_00_01__impl_1_1native__tag_00_01BPMNOS__NUMBER__REP_00_01double_01_4.html">   45</a></span>  <span class="keyword">struct </span>convert_operator&lt; nearest_rounding_tag, _impl::native_tag, <a class="code hl_define" href="Number_8h.html#ab486aed0519703d6ef82b701072e09bd">BPMNOS_NUMBER_REP</a>, double &gt; {</div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="}">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structcnl_1_1convert__operator_3_01nearest__rounding__tag_00_01__impl_1_1native__tag_00_01BPMNOS__NUMBER__REP_00_01double_01_4.html#a753ffb91ea8731f6889b04499394503a">   46</a></span>    <span class="keyword">constexpr</span> <a class="code hl_define" href="Number_8h.html#ab486aed0519703d6ef82b701072e09bd">BPMNOS_NUMBER_REP</a> <a class="code hl_function" href="structcnl_1_1convert__operator_3_01nearest__rounding__tag_00_01__impl_1_1native__tag_00_01BPMNOS__NUMBER__REP_00_01double_01_4.html#a753ffb91ea8731f6889b04499394503a">operator()</a>(<span class="keyword">const</span> <span class="keywordtype">double</span>&amp; value)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>      <span class="keyword">constexpr</span> <span class="keywordtype">double</span> half = 0.49999999999999994;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>      <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code hl_define" href="Number_8h.html#ab486aed0519703d6ef82b701072e09bd">BPMNOS_NUMBER_REP</a><span class="keyword">&gt;</span>( value + ( value &gt;= 0 ? half : -half ) );</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    }</div>
 </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>}</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment">// Ensure that a number multiplied by a double computes as floating point (fixed-point numbers could overflow) </span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keyword">static_assert</span>(</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  std::is_floating_point_v&lt;<span class="keyword">decltype</span>(<a class="code hl_define" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a>{} * <span class="keywordtype">double</span>{})&gt;,</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  <span class="stringliteral">&quot;a number multiplied by a double must be computed in floating point&quot;</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>);</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">static_assert</span>(</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  std::is_floating_point_v&lt;<span class="keyword">decltype</span>(<span class="keywordtype">double</span>{} * <a class="code hl_define" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a>{})&gt;,</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="stringliteral">&quot;a double multiplied by a number must be computed in floating point&quot;</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>);</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceBPMNOS.html">BPMNOS</a> {</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="namespaceBPMNOS.html#a6ba3ea22499481d120e383529198d598">   52</a></span>  <span class="keyword">typedef</span> <a class="code hl_define" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a> <a class="code hl_typedef" href="namespaceBPMNOS.html#a6ba3ea22499481d120e383529198d598">number</a>;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="keywordtype">double</span> <a class="code hl_function" href="namespaceBPMNOS.html#a87c97555b1c1329b2d0eec225a6b24db">stod</a>(<span class="keyword">const</span> std::string&amp; str);</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  <span class="keywordtype">int</span> <a class="code hl_function" href="namespaceBPMNOS.html#ae2cf5f7750a645381b719d881d3ee89b">stoi</a>(<span class="keyword">const</span> std::string&amp; str);</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment"></span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="comment">  /**</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="comment">   * @brief Converts a double to a string without trailing zeros after the decimal point.</span></div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="comment">   */</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  std::string <a class="code hl_function" href="namespaceBPMNOS.html#a269154d20cdd420046fe720f2a988566">to_string</a>(<span class="keywordtype">double</span> value);</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>} <span class="comment">// namespace BPMNOS</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="preprocessor">#endif </span><span class="comment">// BPMNOS_Number_H</span></div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
-<div class="ttc" id="aNumber_8h_html_ac15f81dfc09860464f495814b954da61"><div class="ttname"><a href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a></div><div class="ttdeci">#define BPMNOS_NUMBER_TYPE</div><div class="ttdef"><b>Definition</b> <a href="#l00016">Number.h:16</a></div></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  };</div>
+</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>}</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment">// Specialize std::hash for BPMNOS_NUMBER_TYPE</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacestd.html">std</a> {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  <span class="keyword">template</span> &lt;&gt;</div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="};">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structstd_1_1hash_3_01BPMNOS__NUMBER__TYPE_01_4.html">   56</a></span>  <span class="keyword">struct </span>hash&lt;<a class="code hl_define" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a>&gt; {</div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structstd_1_1hash_3_01BPMNOS__NUMBER__TYPE_01_4.html#ae7a7d2537370e57b7514ecbed40906ab">   57</a></span>    std::size_t <a class="code hl_function" href="structstd_1_1hash_3_01BPMNOS__NUMBER__TYPE_01_4.html#ae7a7d2537370e57b7514ecbed40906ab">operator()</a>(<span class="keyword">const</span> <a class="code hl_define" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a>&amp; value)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>      <span class="comment">// Hash the underlying value</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>      <span class="keywordflow">return</span> std::hash&lt;BPMNOS_NUMBER_REP&gt;()(cnl::unwrap(value));</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    }</div>
+</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  };</div>
+</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="keyword">template</span> &lt;&gt;</div>
+<div class="foldopen" id="foldopen00064" data-start="{" data-end="};">
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structstd_1_1hash_3_01const_01BPMNOS__NUMBER__TYPE_01_4.html">   64</a></span>  <span class="keyword">struct </span>hash&lt;const <a class="code hl_define" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a>&gt; {</div>
+<div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structstd_1_1hash_3_01const_01BPMNOS__NUMBER__TYPE_01_4.html#a4106c60deb7052095f8fcfb004554f42">   65</a></span>    std::size_t <a class="code hl_function" href="structstd_1_1hash_3_01const_01BPMNOS__NUMBER__TYPE_01_4.html#a4106c60deb7052095f8fcfb004554f42">operator()</a>(<span class="keyword">const</span> <a class="code hl_define" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a>&amp; value)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>      <span class="comment">// Hash the underlying value</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>      <span class="keywordflow">return</span> std::hash&lt;BPMNOS_NUMBER_REP&gt;()(cnl::unwrap(value));</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
+</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  };</div>
+</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>}</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="comment">// Ensure that a number multiplied by a double computes as floating point (fixed-point numbers could overflow) </span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="keyword">static_assert</span>(</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  std::is_floating_point_v&lt;<span class="keyword">decltype</span>(<a class="code hl_define" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a>{} * <span class="keywordtype">double</span>{})&gt;,</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  <span class="stringliteral">&quot;a number multiplied by a double must be computed in floating point&quot;</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="keyword">static_assert</span>(</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  std::is_floating_point_v&lt;<span class="keyword">decltype</span>(<span class="keywordtype">double</span>{} * <a class="code hl_define" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a>{})&gt;,</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  <span class="stringliteral">&quot;a double multiplied by a number must be computed in floating point&quot;</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceBPMNOS.html">BPMNOS</a> {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="namespaceBPMNOS.html#a6ba3ea22499481d120e383529198d598">   85</a></span>  <span class="keyword">typedef</span> <a class="code hl_define" href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a> <a class="code hl_typedef" href="namespaceBPMNOS.html#a6ba3ea22499481d120e383529198d598">number</a>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>  <span class="keywordtype">double</span> <a class="code hl_function" href="namespaceBPMNOS.html#a87c97555b1c1329b2d0eec225a6b24db">stod</a>(<span class="keyword">const</span> std::string&amp; str);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  <span class="keywordtype">int</span> <a class="code hl_function" href="namespaceBPMNOS.html#ae2cf5f7750a645381b719d881d3ee89b">stoi</a>(<span class="keyword">const</span> std::string&amp; str);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="comment"></span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="comment">  /**</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="comment">   * @brief Converts a double to a string without trailing zeros after the decimal point.</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="comment">   */</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  std::string <a class="code hl_function" href="namespaceBPMNOS.html#a269154d20cdd420046fe720f2a988566">to_string</a>(<span class="keywordtype">double</span> value);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>} <span class="comment">// namespace BPMNOS</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="preprocessor">#endif </span><span class="comment">// BPMNOS_Number_H</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="ttc" id="aNumber_8h_html_a0a54572729c7428ed52eeaf6ba9f26b6"><div class="ttname"><a href="Number_8h.html#a0a54572729c7428ed52eeaf6ba9f26b6">BPMNOS_NUMBER_SCALE</a></div><div class="ttdeci">#define BPMNOS_NUMBER_SCALE</div><div class="ttdef"><b>Definition</b> <a href="#l00016">Number.h:16</a></div></div>
+<div class="ttc" id="aNumber_8h_html_ab486aed0519703d6ef82b701072e09bd"><div class="ttname"><a href="Number_8h.html#ab486aed0519703d6ef82b701072e09bd">BPMNOS_NUMBER_REP</a></div><div class="ttdeci">#define BPMNOS_NUMBER_REP</div><div class="ttdef"><b>Definition</b> <a href="#l00015">Number.h:15</a></div></div>
+<div class="ttc" id="aNumber_8h_html_ac15f81dfc09860464f495814b954da61"><div class="ttname"><a href="Number_8h.html#ac15f81dfc09860464f495814b954da61">BPMNOS_NUMBER_TYPE</a></div><div class="ttdeci">#define BPMNOS_NUMBER_TYPE</div><div class="ttdef"><b>Definition</b> <a href="#l00017">Number.h:17</a></div></div>
 <div class="ttc" id="anamespaceBPMNOS_html"><div class="ttname"><a href="namespaceBPMNOS.html">BPMNOS</a></div><div class="ttdef"><b>Definition</b> <a href="DecisionTask_8h_source.html#l00010">DecisionTask.h:10</a></div></div>
 <div class="ttc" id="anamespaceBPMNOS_html_a269154d20cdd420046fe720f2a988566"><div class="ttname"><a href="namespaceBPMNOS.html#a269154d20cdd420046fe720f2a988566">BPMNOS::to_string</a></div><div class="ttdeci">std::string to_string(number numericValue, const ValueType &amp;type)</div><div class="ttdoc">Converts a number to the text of a value of the given type, a decimal always being written with a dec...</div><div class="ttdef"><b>Definition</b> <a href="Number_8cpp_source.html#l00100">Number.cpp:100</a></div></div>
-<div class="ttc" id="anamespaceBPMNOS_html_a6ba3ea22499481d120e383529198d598"><div class="ttname"><a href="namespaceBPMNOS.html#a6ba3ea22499481d120e383529198d598">BPMNOS::number</a></div><div class="ttdeci">BPMNOS_NUMBER_TYPE number</div><div class="ttdef"><b>Definition</b> <a href="#l00052">Number.h:52</a></div></div>
+<div class="ttc" id="anamespaceBPMNOS_html_a6ba3ea22499481d120e383529198d598"><div class="ttname"><a href="namespaceBPMNOS.html#a6ba3ea22499481d120e383529198d598">BPMNOS::number</a></div><div class="ttdeci">BPMNOS_NUMBER_TYPE number</div><div class="ttdef"><b>Definition</b> <a href="#l00085">Number.h:85</a></div></div>
 <div class="ttc" id="anamespaceBPMNOS_html_a87c97555b1c1329b2d0eec225a6b24db"><div class="ttname"><a href="namespaceBPMNOS.html#a87c97555b1c1329b2d0eec225a6b24db">BPMNOS::stod</a></div><div class="ttdeci">double stod(const std::string &amp;str)</div><div class="ttdef"><b>Definition</b> <a href="Number_8cpp_source.html#l00043">Number.cpp:43</a></div></div>
 <div class="ttc" id="anamespaceBPMNOS_html_ae2cf5f7750a645381b719d881d3ee89b"><div class="ttname"><a href="namespaceBPMNOS.html#ae2cf5f7750a645381b719d881d3ee89b">BPMNOS::stoi</a></div><div class="ttdeci">int stoi(const std::string &amp;str)</div><div class="ttdef"><b>Definition</b> <a href="Number_8cpp_source.html#l00053">Number.cpp:53</a></div></div>
+<div class="ttc" id="anamespacecnl_html"><div class="ttname"><a href="namespacecnl.html">cnl</a></div><div class="ttdef"><b>Definition</b> <a href="#l00027">Number.h:27</a></div></div>
 <div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdoc">STL namespace.</div></div>
-<div class="ttc" id="astructstd_1_1hash_3_01BPMNOS__NUMBER__TYPE_01_4_html_ae7a7d2537370e57b7514ecbed40906ab"><div class="ttname"><a href="structstd_1_1hash_3_01BPMNOS__NUMBER__TYPE_01_4.html#ae7a7d2537370e57b7514ecbed40906ab">std::hash&lt; BPMNOS_NUMBER_TYPE &gt;::operator()</a></div><div class="ttdeci">std::size_t operator()(const BPMNOS_NUMBER_TYPE &amp;value) const</div><div class="ttdef"><b>Definition</b> <a href="#l00024">Number.h:24</a></div></div>
-<div class="ttc" id="astructstd_1_1hash_3_01const_01BPMNOS__NUMBER__TYPE_01_4_html_a4106c60deb7052095f8fcfb004554f42"><div class="ttname"><a href="structstd_1_1hash_3_01const_01BPMNOS__NUMBER__TYPE_01_4.html#a4106c60deb7052095f8fcfb004554f42">std::hash&lt; const BPMNOS_NUMBER_TYPE &gt;::operator()</a></div><div class="ttdeci">std::size_t operator()(const BPMNOS_NUMBER_TYPE &amp;value) const</div><div class="ttdef"><b>Definition</b> <a href="#l00032">Number.h:32</a></div></div>
+<div class="ttc" id="astructcnl_1_1convert__operator_3_01nearest__rounding__tag_00_01__impl_1_1native__tag_00_01BPMNOS__NUMBER__REP_00_01double_01_4_html_a753ffb91ea8731f6889b04499394503a"><div class="ttname"><a href="structcnl_1_1convert__operator_3_01nearest__rounding__tag_00_01__impl_1_1native__tag_00_01BPMNOS__NUMBER__REP_00_01double_01_4.html#a753ffb91ea8731f6889b04499394503a">cnl::convert_operator&lt; nearest_rounding_tag, _impl::native_tag, BPMNOS_NUMBER_REP, double &gt;::operator()</a></div><div class="ttdeci">constexpr BPMNOS_NUMBER_REP operator()(const double &amp;value) const</div><div class="ttdef"><b>Definition</b> <a href="#l00046">Number.h:46</a></div></div>
+<div class="ttc" id="astructcnl_1_1scale_3-BPMNOS__NUMBER__SCALE_00_0110_00_01rounding__integer_3_01BPMNOS__NUMBER__REP_00_01RoundingTag_01_4_01_4_html_acc17d7967462c2d89651a6ebc88c2205"><div class="ttname"><a href="structcnl_1_1scale_3-BPMNOS__NUMBER__SCALE_00_0110_00_01rounding__integer_3_01BPMNOS__NUMBER__REP_00_01RoundingTag_01_4_01_4.html#acc17d7967462c2d89651a6ebc88c2205">cnl::scale&lt;-BPMNOS_NUMBER_SCALE, 10, rounding_integer&lt; BPMNOS_NUMBER_REP, RoundingTag &gt; &gt;::operator()</a></div><div class="ttdeci">constexpr BPMNOS_NUMBER_REP operator()(const rounding_integer&lt; BPMNOS_NUMBER_REP, RoundingTag &gt; &amp;value) const</div><div class="ttdef"><b>Definition</b> <a href="#l00030">Number.h:30</a></div></div>
+<div class="ttc" id="astructstd_1_1hash_3_01BPMNOS__NUMBER__TYPE_01_4_html_ae7a7d2537370e57b7514ecbed40906ab"><div class="ttname"><a href="structstd_1_1hash_3_01BPMNOS__NUMBER__TYPE_01_4.html#ae7a7d2537370e57b7514ecbed40906ab">std::hash&lt; BPMNOS_NUMBER_TYPE &gt;::operator()</a></div><div class="ttdeci">std::size_t operator()(const BPMNOS_NUMBER_TYPE &amp;value) const</div><div class="ttdef"><b>Definition</b> <a href="#l00057">Number.h:57</a></div></div>
+<div class="ttc" id="astructstd_1_1hash_3_01const_01BPMNOS__NUMBER__TYPE_01_4_html_a4106c60deb7052095f8fcfb004554f42"><div class="ttname"><a href="structstd_1_1hash_3_01const_01BPMNOS__NUMBER__TYPE_01_4.html#a4106c60deb7052095f8fcfb004554f42">std::hash&lt; const BPMNOS_NUMBER_TYPE &gt;::operator()</a></div><div class="ttdeci">std::size_t operator()(const BPMNOS_NUMBER_TYPE &amp;value) const</div><div class="ttdef"><b>Definition</b> <a href="#l00065">Number.h:65</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
