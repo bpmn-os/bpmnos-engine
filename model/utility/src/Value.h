@@ -79,7 +79,7 @@ number to_number(const std::string& valueString, const ValueType& type);
  * @brief Converts the result of an evaluated expression to a value, keeping an absent result absent.
  *
  * An expression is evaluated at the precision of a double, whereas a value is a number, so a result that
- * becomes a value is converted here. The conversion loses precision and is therefore asked for rather than
+ * becomes a value is converted here, to the nearest number. The conversion loses precision and is therefore asked for rather than
  * done on the way out of the evaluation, so that a caller deriving further values from a result — the
  * discretizer of a choice being the one that does — keeps the precision it was evaluated at.
  */
@@ -87,7 +87,7 @@ Value to_value(std::optional<double> result);
 
 /**
  * @brief Casts a number to a single value of the given type as in C++: to an integer by truncation towards zero, to
- * a boolean as 1 for every number but 0, and to a decimal or string unchanged.
+ * a boolean as 1 for every number but 0, and to a decimal or string by rounding to the nearest number.
  */
 number cast(double value, const ValueType& type);
 

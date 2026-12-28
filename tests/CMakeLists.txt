@@ -24,6 +24,7 @@ set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -O0")
 # recompiles alone. A new test file must be added here to run.
 list(APPEND tests_SOURCES
   main.cpp
+  model/number/test.cpp
   model/encoder/test.cpp
   model/parser/test.cpp
   model/schema/test.cpp

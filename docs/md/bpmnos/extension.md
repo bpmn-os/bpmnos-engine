@@ -23,6 +23,8 @@ For each attribute the following fields can be provided
 
 The scalar types are `integer`, `decimal`, `boolean` and `string`; an array is an object, e.g. `string[]`. Only an attribute of type `boolean`, `integer` or `decimal` may contribute to the objective.
 
+A value is stored as a multiple of the precision of numbers, which is 0.000001. An expression is evaluated in double precision, and its result is rounded to the nearest such multiple when it is stored, a result halfway between two multiples being rounded away from zero. Hence a stored value remains the same when it is read and stored again, and `x += 0` does not change `x`, provided that its magnitude does not exceed 4 · 10⁹, beyond which double precision no longer distinguishes all multiples. A value cast to an integer, by contrast, is truncated towards zero, so that 2.7 becomes 2 and -2.7 becomes -2.
+
 ### Objects
 
 An attribute whose type is not a single scalar type is an object, i.e. an array or a structured value. Its type states its shape: a base, which is a scalar type or a list of fields `{ name: type, ... }` each with a type of its own, followed by any number of dimensions, each written `[n]` if its size is fixed and `[]` if it is open. The dimensions are read from left to right in the order of the indices, and each field has dimensions of its own, so that an access has the shape of the type:
