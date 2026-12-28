@@ -206,7 +206,7 @@ int main(int argc, char* argv[]) {
 
   std::cout << "Status: " << BPMNOS::Execution::outcome[(size_t)sentinel.getOutcome()] << std::endl;
 
-  auto objective = (float)engine.getSystemState()->getObjective();
+  auto objective = engine.getSystemState()->getObjective();
   std::cout << "Objective (maximization): " << objective << std::endl;
   std::cout << "Objective (minimization): " << -objective  << std::endl;
 
