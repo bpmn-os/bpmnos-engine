@@ -443,6 +443,48 @@ SCENARIO( "N-to-1 assignment", "[execution][eventsubprocess]" ) {
 }
 
 
+SCENARIO( "Messages addressed to the instance an event subprocess belongs to", "[execution][eventsubprocess][message]" ) {
+  const std::string modelFile = "tests/execution/eventsubprocess/Addressed_event_subprocess.bpmn";
+  REQUIRE_NOTHROW( Model::Model(modelFile) );
+  auto model = std::make_shared<const Model::Model>(modelFile);
+
+  // no controller is connected, so that a message is delivered only if its delivery is not a decision
+  Execution::Engine engine(model);
+  Execution::Recorder recorder;
+  recorder.subscribe(&engine);
+
+  GIVEN( "Two instances with a non-interrupting event subprocess and two messages addressed to the second one" ) {
+
+    std::string csv =
+      "INSTANCE_ID; NODE_ID; INITIALIZATION\n"
+      "Instance_0; Process_1; expected := 1\n"
+      "Instance_1; Process_1; expected := 2\n"
+      "Instance_2; Process_2;\n"
+      "Instance_3; Process_2;\n"
+    ;
+
+    auto dataProvider = std::make_shared<Execution::StaticDataProvider>(model, csv);
+    auto scenario = dataProvider->createScenario();
+
+    WHEN( "The engine is started without a controller" ) {
+      dataProvider->setEndTime(0);
+      engine.run(std::move(scenario));
+      THEN( "Both messages are delivered to the instance addressed and none to the other one" ) {
+        auto taskLog = recorder.find(nlohmann::json{{"nodeId","WaitTask" }, {"state","ENTERED" }});
+        REQUIRE( taskLog.size() == 1);
+        REQUIRE( taskLog[0]["instanceId"] == "Instance_1");
+        REQUIRE( taskLog[0]["data"]["received"] == 2);
+      }
+      THEN( "The event subprocesses triggered have identifiers of their own" ) {
+        auto endLog = recorder.find(nlohmann::json{{"nodeId","EndEventSubProcess" }, {"state","ENTERED" }});
+        REQUIRE( endLog.size() == 2);
+        REQUIRE( endLog[0]["instanceId"] == "Instance_1^EventSubProcess#1");
+        REQUIRE( endLog[1]["instanceId"] == "Instance_1^EventSubProcess#2");
+      }
+    }
+  }
+}
+
 SCENARIO( "Event subprocess with an attribute assigned by the model", "[execution][eventsubprocess]" ) {
   const std::string modelFile = "tests/execution/eventsubprocess/Non-interrupting_escalation_with_attribute.bpmn";
   REQUIRE_NOTHROW( Model::Model(modelFile) );

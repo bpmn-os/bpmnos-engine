@@ -540,8 +540,8 @@ SCENARIO( "Message directed to an instance that ends without receiving it", "[ex
   const std::string modelFile = "tests/execution/message/Message_to_ending_instance.bpmn";
   REQUIRE_NOTHROW( Model::Model(modelFile) );
 
-  // no dispatcher delivers messages, so the message directed to the recipient stays in its inbox until the
-  // recipient ends
+  // the message is directed to the recipient, but its header holds another key than the one the recipient awaits, so
+  // that the message is not delivered and stays in the inbox of the recipient until the recipient ends
 
   // the position in the log of the first entry matching the given predicate
   auto position = [](const Execution::Recorder& recorder, auto predicate) {

@@ -1351,9 +1351,17 @@ void Token::awaitMessageDelivery() {
   auto extensionElements = node->extensionElements->as<BPMNOS::Model::ExtensionElements>();
   auto messageDefinition = extensionElements->getMessageDefinition();
   assert( messageDefinition ); // a token awaits a delivery only at a node defining a message
+  // the start event of an event subprocess awaits the messages addressed to the instance the event subprocess
+  // belongs to, since no sender can know the identifier a non-interrupting event subprocess has of its own before
+  // it is triggered
+  auto recipient = getInstanceId();
+  if ( node->represents<BPMN::MessageStartEvent>() && owner->scope->represents<BPMN::EventSubProcess>() ) {
+    assert( owner->parentToken && owner->parentToken->owned );
+    recipient = owner->parentToken->owned->instance.value();
+  }
   auto request = std::make_shared<MessageDeliveryRequest>(
     this,
-    messageDefinition->getRecipientHeader(getAttributeRegistry(),status,*data,getInstanceId())
+    messageDefinition->getRecipientHeader(getAttributeRegistry(),status,*data,recipient)
   );
   decisionRequest = request;
   systemState->pendingMessageDeliveryDecisions.emplace_back( weak_from_this(), request );

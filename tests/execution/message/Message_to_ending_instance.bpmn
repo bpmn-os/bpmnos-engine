@@ -27,6 +27,7 @@
       <bpmn2:extensionElements>
         <bpmnos:message name="Message">
           <bpmnos:parameter name="recipient" value="&#34;Instance_2&#34;" />
+          <bpmnos:parameter name="key" value="&#34;sent&#34;" />
         </bpmnos:message>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_1</bpmn2:incoming>
@@ -75,7 +76,9 @@
     <bpmn2:subProcess id="EventSubProcess_2" triggeredByEvent="true">
       <bpmn2:startEvent id="MessageStartEvent_2" isInterrupting="false">
         <bpmn2:extensionElements>
-          <bpmnos:message name="Message" />
+          <bpmnos:message name="Message">
+            <bpmnos:parameter name="key" value="&#34;awaited&#34;" />
+          </bpmnos:message>
         </bpmn2:extensionElements>
         <bpmn2:outgoing>Flow_4</bpmn2:outgoing>
         <bpmn2:messageEventDefinition id="MessageEventDefinition_2" />
