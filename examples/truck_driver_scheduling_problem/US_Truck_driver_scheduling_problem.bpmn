@@ -4,6 +4,12 @@
     <bpmn2:extensionElements>
       <bpmnos:attributes>
         <bpmnos:attribute id="Time" type="decimal" name="time" />
+        <bpmnos:attribute id="MaxDrivingSinceRest" type="decimal" name="max_driving_since_rest := 660" />
+        <bpmnos:attribute id="MaxElapsedSinceRest" type="decimal" name="max_elapsed_since_rest := 840" />
+        <bpmnos:attribute id="MaxElapsedSinceBreak" type="decimal" name="max_elapsed_since_break := 480" />
+        <bpmnos:attribute id="MinRestDuration" type="decimal" name="min_rest_duration := 600" />
+        <bpmnos:attribute id="MinBreakDuration" type="decimal" name="min_break_duration := 30" />
+        <bpmnos:attribute id="Delta" type="decimal" name="delta := 15" />
       </bpmnos:attributes>
     </bpmn2:extensionElements>
   </bpmn2:dataStore>
@@ -14,8 +20,11 @@
           <bpmnos:attribute id="Timestamp" type="decimal" name="timestamp" />
           <bpmnos:attribute id="EarliestVisits" type="decimal[]" name="earliest_visits" />
           <bpmnos:attribute id="LatestVisits" type="decimal[]" name="latest_visits" />
-          <bpmnos:attribute id="TravelTimes" type="decimal[]" name="travel_times" />
+          <bpmnos:attribute id="Distances" type="decimal[]" name="distances" />
           <bpmnos:attribute id="ServiceTimes" type="decimal[]" name="service_times" />
+          <bpmnos:attribute id="LastRest" type="decimal" name="last_rest := 0" />
+          <bpmnos:attribute id="LastBreak" type="decimal" name="last_break := 0" />
+          <bpmnos:attribute id="DrivingSinceRest" type="decimal" name="driving_since_rest := 0" />
         </bpmnos:attributes>
       </bpmnos:status>
     </bpmn2:extensionElements>
@@ -29,29 +38,27 @@
           <bpmnos:attributes>
             <bpmnos:attribute id="Index" type="integer" name="index" />
             <bpmnos:attribute id="ServiceTime" type="decimal" name="service_time" />
-            <bpmnos:attribute id="TravelTime" type="decimal" name="travel_time" />
             <bpmnos:attribute id="LatestVisit" type="decimal" name="latest_visit" />
             <bpmnos:attribute id="EarliestVisit" type="decimal" name="earliest_visit" />
-            <bpmnos:attribute id="DrivingTime" type="decimal" name="remaining_driving_time" />
+            <bpmnos:attribute id="RemainingDistance" type="decimal" name="remaining_distance" />
           </bpmnos:attributes>
         </bpmnos:status>
         <bpmnos:loopCharacteristics>
           <bpmnos:parameter name="index" value="index" />
-          <bpmnos:parameter name="cardinality" value="count( travel_times )" />
+          <bpmnos:parameter name="maximum" value="count( distances )" />
         </bpmnos:loopCharacteristics>
       </bpmn2:extensionElements>
       <bpmn2:incoming>Flow_057ix6m</bpmn2:incoming>
       <bpmn2:outgoing>Flow_1xxyckx</bpmn2:outgoing>
-      <bpmn2:multiInstanceLoopCharacteristics isSequential="true" />
+      <bpmn2:standardLoopCharacteristics />
       <bpmn2:startEvent id="StartTripEvent">
         <bpmn2:extensionElements>
           <bpmnos:status>
             <bpmnos:operators>
               <bpmnos:operator id="OperatorServiceTime" expression="service_time := service_times[index]" />
-              <bpmnos:operator id="OperatorTravelTime" expression="travel_time := travel_times[index]" />
               <bpmnos:operator id="OperatorLatestVisit" expression="latest_visit := latest_visits[index]" />
               <bpmnos:operator id="OperatorEarliestVisit" expression="earliest_visit := earliest_visits[index]" />
-              <bpmnos:operator id="OperatorDrivingTime" expression="remaining_driving_time := travel_time" />
+              <bpmnos:operator id="OperatorDistance" expression="remaining_distance := distances[index]" />
             </bpmnos:operators>
           </bpmnos:status>
         </bpmn2:extensionElements>
@@ -246,18 +253,15 @@
           </bpmnos:restrictions>
         </bpmn2:extensionElements>
       </bpmn2:sequenceFlow>
-      <bpmn2:subProcess id="TripActivity" name="Trip to customer">
+      <bpmn2:subProcess id="TripActivity" name="Trip towards customer">
         <bpmn2:extensionElements>
           <bpmnos:status>
             <bpmnos:attributes>
               <bpmnos:attribute id="Loop" type="boolean" name="loop" />
-              <bpmnos:attribute id="LoopIndex" type="integer" name="loop_index" />
             </bpmnos:attributes>
           </bpmnos:status>
           <bpmnos:loopCharacteristics>
             <bpmnos:parameter name="condition" value="loop" />
-            <bpmnos:parameter name="index" value="loop_index" />
-            <bpmnos:parameter name="maximum" value="max_driving_periods_per_trip" />
           </bpmnos:loopCharacteristics>
         </bpmn2:extensionElements>
         <bpmn2:incoming>Flow_0susd9a</bpmn2:incoming>
@@ -270,13 +274,15 @@
           <bpmn2:extensionElements>
             <bpmnos:status>
               <bpmnos:attributes>
-                <bpmnos:attribute id="DriveDuration" type="decimal" name="duration := max{ 0, min{ remaining_driving_time, max_driving_since_rest - driving_since_rest, max_elapsed_since_rest - (timestamp - last_rest ), max_elapsed_since_break - (timestamp - last_break) } }" />
+                <bpmnos:attribute id="AvgSpeed" type="decimal" name="avg_speed := default_speed" />
+                <bpmnos:attribute id="DriveDuration" type="decimal" name="duration := max{ 0, min{ remaining_distance / avg_speed, max_driving_since_rest - driving_since_rest, max_elapsed_since_rest - (timestamp - last_rest ), max_elapsed_since_break - (timestamp - last_break) } }" />
+                <bpmnos:attribute id="DriveDistance" type="decimal" name="distance := duration * avg_speed" />
               </bpmnos:attributes>
               <bpmnos:operators>
                 <bpmnos:operator id="Operator_2lnpndi" expression="timestamp := time + duration" />
                 <bpmnos:operator id="Operator_2b2lsd5" expression="driving_since_rest += duration" />
-                <bpmnos:operator id="Operator_1ub09t4" expression="remaining_driving_time -= duration" />
-                <bpmnos:operator id="Operator_2lf74hv" expression="loop := (remaining_driving_time &#62; 0)" />
+                <bpmnos:operator id="Operator_1ub09t4" expression="remaining_distance -= duration * avg_speed" />
+                <bpmnos:operator id="Operator_2lf74hv" expression="loop := (remaining_distance &#62; 0)" />
               </bpmnos:operators>
             </bpmnos:status>
           </bpmn2:extensionElements>
@@ -380,7 +386,7 @@
                   <bpmnos:restriction id="Restriction_3sdqo4p" scope="completion" expression="duration &#60; min_rest_duration" />
                 </bpmnos:restrictions>
                 <bpmnos:decisions>
-                  <bpmnos:decision id="Decision_02uohv2" condition="min_break_duration &#60;= duration &#60;= max{min_break_duration, latest_visit - remaining_driving_time - time}, delta | duration" />
+                  <bpmnos:decision id="Decision_02uohv2" condition="min_break_duration &#60;= duration &#60;= max{min_break_duration, latest_visit - remaining_distance / default_speed - time}, delta | duration" />
                 </bpmnos:decisions>
               </bpmnos:status>
               <bpmnos:guidance type="choice">
@@ -396,7 +402,7 @@
             <bpmn2:extensionElements>
               <bpmnos:status>
                 <bpmnos:decisions>
-                  <bpmnos:decision id="Decision_0395q7p" condition="min_rest_duration &#60;= duration &#60;= max{min_rest_duration, latest_visit - remaining_driving_time - time}, delta | duration" />
+                  <bpmnos:decision id="Decision_0395q7p" condition="min_rest_duration &#60;= duration &#60;= max{min_rest_duration, latest_visit - remaining_distance / default_speed - time}, delta | duration" />
                 </bpmnos:decisions>
               </bpmnos:status>
               <bpmnos:guidance type="choice">
@@ -413,7 +419,7 @@
         <bpmn2:sequenceFlow id="Flow_0s8gidz" name="not yet arrived" sourceRef="ArrivalGateway" targetRef="OffDutyActivity">
           <bpmn2:extensionElements>
             <bpmnos:restrictions>
-              <bpmnos:restriction id="Restriction_09erveo" expression="remaining_driving_time &#62; 0" />
+              <bpmnos:restriction id="Restriction_09erveo" expression="loop" />
             </bpmnos:restrictions>
           </bpmn2:extensionElements>
         </bpmn2:sequenceFlow>
@@ -424,7 +430,7 @@
         <bpmn2:sequenceFlow id="Flow_09sie24" name="arrived" sourceRef="ArrivalGateway" targetRef="TripEndEvent">
           <bpmn2:extensionElements>
             <bpmnos:restrictions>
-              <bpmnos:restriction id="Restriction_2dkcu1c" expression="remaining_driving_time == 0" />
+              <bpmnos:restriction id="Restriction_2dkcu1c" expression="!loop" />
             </bpmnos:restrictions>
           </bpmn2:extensionElements>
         </bpmn2:sequenceFlow>
@@ -440,27 +446,12 @@
       <bpmn2:incoming>Flow_1xxyckx</bpmn2:incoming>
     </bpmn2:endEvent>
     <bpmn2:sequenceFlow id="Flow_1xxyckx" sourceRef="CustomerServiceActivity" targetRef="EndProcessEvent" />
+    <bpmn2:dataStoreReference id="DataStoreReference_Globals" name="Globals" dataStoreRef="DataStore_Globals" />
     <bpmn2:dataObject id="DataObject_1xt50y3">
       <bpmn2:extensionElements>
         <bpmnos:attributes>
           <bpmnos:attribute id="Instance" type="string" name="instance" />
-        </bpmnos:attributes>
-      </bpmn2:extensionElements>
-    </bpmn2:dataObject>
-    <bpmn2:dataObjectReference id="DataObjectReference_15y3y37" dataObjectRef="DataObject_09vd7xw" />
-    <bpmn2:dataObject id="DataObject_09vd7xw">
-      <bpmn2:extensionElements>
-        <bpmnos:attributes>
-          <bpmnos:attribute id="MaxDrivingSinceRest" type="decimal" name="max_driving_since_rest := 660" />
-          <bpmnos:attribute id="MaxElapsedSinceRest" type="decimal" name="max_elapsed_since_rest := 840" />
-          <bpmnos:attribute id="MaxElapsedSinceBreak" type="decimal" name="max_elapsed_since_break := 480" />
-          <bpmnos:attribute id="MinRestDuration" type="decimal" name="min_rest_duration := 600" />
-          <bpmnos:attribute id="MinBreakDuration" type="decimal" name="min_break_duration := 30" />
-          <bpmnos:attribute id="Delta" type="decimal" name="delta := 15" />
-          <bpmnos:attribute id="MaxDrivingPeriodsPerTrip" type="integer" name="max_driving_periods_per_trip := 5" />
-          <bpmnos:attribute id="LastRest" type="decimal" name="last_rest := 0" />
-          <bpmnos:attribute id="LastBreak" type="decimal" name="last_break := 0" />
-          <bpmnos:attribute id="DrivingSinceRest" type="decimal" name="driving_since_rest := 0" />
+          <bpmnos:attribute id="DefaultSpeed" type="decimal" name="default_speed" />
         </bpmnos:attributes>
       </bpmn2:extensionElements>
     </bpmn2:dataObject>
@@ -585,9 +576,6 @@
       <bpmndi:BPMNShape id="Event_180v2bl_di" bpmnElement="EndProcessEvent">
         <dc:Bounds x="1852" y="312" width="36" height="36" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DataObjectReference_15y3y37_di" bpmnElement="DataObjectReference_15y3y37">
-        <dc:Bounds x="462" y="205" width="36" height="50" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_057ix6m_di" bpmnElement="Flow_057ix6m">
         <di:waypoint x="498" y="330" />
         <di:waypoint x="545" y="330" />
@@ -596,6 +584,9 @@
         <di:waypoint x="1800" y="330" />
         <di:waypoint x="1852" y="330" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DataStoreReference_Globals_di" bpmnElement="DataStoreReference_Globals">
+        <dc:Bounds x="455" y="205" width="50" height="50" />
+      </bpmndi:BPMNShape>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
   <bpmndi:BPMNDiagram id="BPMNDiagram_0ghkvpe">
