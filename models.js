@@ -1085,7 +1085,7 @@ var models =
           [ "Status", "truck_driver_scheduling_problem.html#status-128", null ],
           [ "Data", "truck_driver_scheduling_problem.html#data-128", null ],
           [ "Globals", "truck_driver_scheduling_problem.html#globals-133", null ],
-          [ "Multi-instance", "truck_driver_scheduling_problem.html#multi-instance-2", null ]
+          [ "Loop", "truck_driver_scheduling_problem.html#loop-1", null ]
         ] ],
         [ "StartEvent (StartTripEvent)", "truck_driver_scheduling_problem.html#startevent-starttripevent", [
           [ "Status", "truck_driver_scheduling_problem.html#status-129", null ],
@@ -1124,7 +1124,7 @@ var models =
           [ "Status", "truck_driver_scheduling_problem.html#status-135", null ],
           [ "Data", "truck_driver_scheduling_problem.html#data-135", null ],
           [ "Globals", "truck_driver_scheduling_problem.html#globals-140", null ],
-          [ "Loop", "truck_driver_scheduling_problem.html#loop-1", null ]
+          [ "Loop", "truck_driver_scheduling_problem.html#loop-2", null ]
         ] ],
         [ "StartEvent (StartDriveEvent)", "truck_driver_scheduling_problem.html#startevent-startdriveevent", [
           [ "Status", "truck_driver_scheduling_problem.html#status-136", null ],
@@ -1163,7 +1163,7 @@ var models =
           [ "Data", "truck_driver_scheduling_problem.html#data-142", null ],
           [ "Globals", "truck_driver_scheduling_problem.html#globals-147", null ]
         ] ],
-        [ "DataObjectReference (DataObjectReference_15y3y37)", "truck_driver_scheduling_problem.html#dataobjectreference-dataobjectreference_15y3y37", [
+        [ "DataStoreReference (DataStoreReference_Globals)", "truck_driver_scheduling_problem.html#datastorereference-datastorereference_globals", [
           [ "Status", "truck_driver_scheduling_problem.html#status-143", null ],
           [ "Data", "truck_driver_scheduling_problem.html#data-143", null ],
           [ "Globals", "truck_driver_scheduling_problem.html#globals-148", null ]
