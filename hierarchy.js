@@ -65,6 +65,7 @@ var hierarchy =
         [ "BPMNOS::Execution::DataUpdateEvent", "structBPMNOS_1_1Execution_1_1DataUpdateEvent.html", null ],
         [ "BPMNOS::Execution::Decision", "classBPMNOS_1_1Execution_1_1Decision.html", [
           [ "BPMNOS::Execution::ChoiceDecision", "structBPMNOS_1_1Execution_1_1ChoiceDecision.html", null ],
+          [ "BPMNOS::Execution::DeferralDecision", "structBPMNOS_1_1Execution_1_1DeferralDecision.html", null ],
           [ "BPMNOS::Execution::EntryDecision", "structBPMNOS_1_1Execution_1_1EntryDecision.html", null ],
           [ "BPMNOS::Execution::MessageDeliveryDecision", "structBPMNOS_1_1Execution_1_1MessageDeliveryDecision.html", null ]
         ] ],
@@ -135,7 +136,6 @@ var hierarchy =
     [ "BPMNOS::Execution::auto_set&lt; V, Compare, U &gt;::iterator", "structBPMNOS_1_1Execution_1_1auto__set_1_1iterator.html", null ],
     [ "BPMNOS::Execution::Candidates&lt; WeakPtrs &gt;::iterator", "classBPMNOS_1_1Execution_1_1Candidates_1_1iterator.html", null ],
     [ "BPMNOS::Object::Location", "structBPMNOS_1_1Object_1_1Location.html", null ],
-    [ "BPMNOS::Execution::PlaybackController::LoggedDecision", "structBPMNOS_1_1Execution_1_1PlaybackController_1_1LoggedDecision.html", null ],
     [ "BPMNOS::Model::LookupTable", "classBPMNOS_1_1Model_1_1LookupTable.html", null ],
     [ "BPMNOS::ObjectInitializer::Member", "structBPMNOS_1_1ObjectInitializer_1_1Member.html", null ],
     [ "BPMNOS::Model::MessageDefinition", "classBPMNOS_1_1Model_1_1MessageDefinition.html", null ],

@@ -15,7 +15,8 @@
 <polygon fill="#999999" stroke="none" points="142.38,-150.75 17.12,-150.75 17.12,0 142.38,0 142.38,-150.75"/>
 <text xml:space="preserve" text-anchor="start" x="28.75" y="-137.25" font-family="Helvetica,sans-Serif" font-size="10.00">BPMNOS::Execution::</text>
 <text xml:space="preserve" text-anchor="start" x="33.25" y="-124.5" font-family="Helvetica,sans-Serif" font-size="10.00">MessageDeliveries</text>
-<text xml:space="preserve" text-anchor="start" x="78.25" y="-107.75" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="21.12" y="-107.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="33.38" y="-107.75" font-family="Helvetica,sans-Serif" font-size="10.00">requestType</text>
 <text xml:space="preserve" text-anchor="start" x="21.12" y="-91" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
 <text xml:space="preserve" text-anchor="start" x="33.38" y="-91" font-family="Helvetica,sans-Serif" font-size="10.00">MessageDeliveries()</text>
 <text xml:space="preserve" text-anchor="start" x="21.12" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -29,7 +30,8 @@
 <text xml:space="preserve" text-anchor="start" x="21.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
 <text xml:space="preserve" text-anchor="start" x="33.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">evaluateCandidates()</text>
 <polygon fill="#666666" stroke="#666666" points="17.12,-119.25 17.12,-119.25 142.38,-119.25 142.38,-119.25 17.12,-119.25"/>
-<polygon fill="#666666" stroke="#666666" points="17.12,-102.5 17.12,-102.5 142.38,-102.5 142.38,-102.5 17.12,-102.5"/>
+<polygon fill="#666666" stroke="#666666" points="17.12,-102.5 17.12,-102.5 31.38,-102.5 31.38,-102.5 17.12,-102.5"/>
+<polygon fill="#666666" stroke="#666666" points="31.38,-102.5 31.38,-102.5 142.38,-102.5 142.38,-102.5 31.38,-102.5"/>
 <polygon fill="none" stroke="#666666" points="17.12,0 17.12,-150.75 142.38,-150.75 142.38,0 17.12,0"/>
 </a>
 </g>

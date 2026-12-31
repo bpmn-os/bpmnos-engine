@@ -5,5 +5,6 @@ var classBPMNOS_1_1Execution_1_1Choices =
     [ "clear", "classBPMNOS_1_1Execution_1_1Choices.html#a6471a439ddfa186aa04e16e7723c6d8c", null ],
     [ "connect", "classBPMNOS_1_1Execution_1_1Choices.html#a814300e4c14f2ef1c64fa869b7955c4c", null ],
     [ "evaluateCandidates", "classBPMNOS_1_1Execution_1_1Choices.html#a0a9149528f67c0237dfea380bbc5d8fd", null ],
-    [ "notice", "classBPMNOS_1_1Execution_1_1Choices.html#a5f93bc105df53b7dd47229526f19cf2b", null ]
+    [ "notice", "classBPMNOS_1_1Execution_1_1Choices.html#a5f93bc105df53b7dd47229526f19cf2b", null ],
+    [ "requestType", "classBPMNOS_1_1Execution_1_1Choices.html#a0b7370b229f82ac6e2a7d77062c277d9", null ]
 ];

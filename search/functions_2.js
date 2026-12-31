@@ -81,7 +81,7 @@ var searchData=
   ['createdataobject_78',['createDataObject',['https://bpmn-os.github.io/bpmnpp/classBPMN_1_1Model.html#a7c29eef1682f2577e549e83d23660032',1,'BPMN::Model']]],
   ['createdatastore_79',['createDataStore',['https://bpmn-os.github.io/bpmnpp/classBPMN_1_1Model.html#a674c107fea869a44a609715ca2edc020',1,'BPMN::Model']]],
   ['createdatastores_80',['createDataStores',['https://bpmn-os.github.io/bpmnpp/classBPMN_1_1Model.html#a932249e26cb9a6a731d33159ccb6ae4c',1,'BPMN::Model::createDataStores()'],['../classBPMNOS_1_1Model_1_1Model.html#a7fb9b407c4d0b6a30d0890ad9dafb08e',1,'BPMNOS::Model::Model::createDataStores()']]],
-  ['createdecision_81',['createDecision',['../classBPMNOS_1_1Execution_1_1PlaybackController.html#a7ba8c39c6358ce9228cb4fe8510c6d5b',1,'BPMNOS::Execution::PlaybackController']]],
+  ['createdecision_81',['createDecision',['../classBPMNOS_1_1Execution_1_1Deferrals.html#a5e49468b8d2bd41bd3c659da7433b1cb',1,'BPMNOS::Execution::Deferrals::createDecision()'],['../classBPMNOS_1_1Execution_1_1PlaybackController.html#aced92835b9d1f5e8a11d289b235cdd37',1,'BPMNOS::Execution::PlaybackController::createDecision()']]],
   ['createerrorboundaryevent_82',['createErrorBoundaryEvent',['https://bpmn-os.github.io/bpmnpp/classBPMN_1_1Model.html#a846a81c8d8f7ea6246425f19a25ab369',1,'BPMN::Model']]],
   ['createerrorendevent_83',['createErrorEndEvent',['https://bpmn-os.github.io/bpmnpp/classBPMN_1_1Model.html#a7debf9dae7ee1adf10677fcce5ce0d50',1,'BPMN::Model']]],
   ['createerrorstartevent_84',['createErrorStartEvent',['https://bpmn-os.github.io/bpmnpp/classBPMN_1_1Model.html#aa06875453f8df3146d198b18440f6bc4',1,'BPMN::Model']]],

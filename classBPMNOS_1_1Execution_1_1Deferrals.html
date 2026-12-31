@@ -127,20 +127,20 @@ $(function(){initNavTree('classBPMNOS_1_1Execution_1_1Deferrals.html','','classB
 </div><!--header-->
 <div class="contents">
 
-<p>The deferred decision points of a decision maker, each held back until a reconsideration.  
+<p>The deferred decision points of one kind of decision, each held back until a reconsideration.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A decision point is the performer of sequential activities for their entries, a catch event for the delivery of a message, or a decision task for its choice, and is represented by its token: the performer token, the token at the catch event or the token at the decision task. A token at a sequential activity is resolved to its performer token, so that deferring it and asking whether it is deferred concern its performer. Deferring a decision point defers each of its pending requests, for a performer the entry requests of every token awaiting entry at it, together with the deferral of the model stated for the decision point.</p>
 <p>A deferral ends at its first reconsideration, which reaches the deferrals as a notification: a new request at the decision point, a new message which may be delivered to a deferred catch event, a data update naming an observed attribute of the deferral, a data update touching an attribute the condition reads after which the condition no longer holds, and a clock tick at which the deferral is no longer admissible. A deferral whose requests have all expired withholds nothing and is removed when next met. An installed system state ends every deferral, since none of the deferred tokens exists in it.</p>
-<p>Whether a decision point is deferred is a choice of a decision maker, which holds the deferrals and subscribes them to the notifications of the engine, and offers a deferral only where its condition holds and a deferral is admissible. </p>
+<p>Whether a decision point is deferred is decided by a <a class="el" href="structBPMNOS_1_1Execution_1_1DeferralDecision.html">DeferralDecision</a>, which a dispatcher ranks among the other decisions. The deferrals create this decision and defer the decision point once the decision is announced. </p>
 
-<p class="definition">Definition at line <a class="el" href="Deferrals_8h_source.html#l00041">41</a> of file <a class="el" href="Deferrals_8h_source.html">Deferrals.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Deferrals_8h_source.html#l00043">43</a> of file <a class="el" href="Deferrals_8h_source.html">Deferrals.h</a>.</p>
 </div>
 <p><code>#include &lt;<a class="el" href="Deferrals_8h_source.html">Deferrals.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for BPMNOS::Execution::Deferrals:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBPMNOS_1_1Execution_1_1Deferrals__inherit__graph.svg" width="158" height="416"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBPMNOS_1_1Execution_1_1Deferrals__inherit__graph.svg" width="158" height="462"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -150,10 +150,13 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a5706257f701065b2c3f4172f46f93f90" id="r_a5706257f701065b2c3f4172f46f93f90"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5706257f701065b2c3f4172f46f93f90">Deferrals</a> (<a class="el" href="structBPMNOS_1_1Execution_1_1Observable.html#a08cd1bc9081eb51f7fb6bb20578a355e">Observable::Type</a> requestType)</td></tr>
 <tr class="memitem:af66fa9cd777fd3a040fa6c02c7e90121" id="r_af66fa9cd777fd3a040fa6c02c7e90121"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af66fa9cd777fd3a040fa6c02c7e90121">connect</a> (<a class="el" href="classBPMNOS_1_1Execution_1_1Notifier.html">Notifier</a> *notifier)</td></tr>
 <tr class="memitem:a7f15b7bb78ebd063d42fe083ca232b82" id="r_a7f15b7bb78ebd063d42fe083ca232b82"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f15b7bb78ebd063d42fe083ca232b82">notice</a> (const <a class="el" href="structBPMNOS_1_1Execution_1_1Observable.html">Observable</a> *observable) override</td></tr>
 <tr class="memitem:a72a9097043c6605695ef813a39b5bb81" id="r_a72a9097043c6605695ef813a39b5bb81"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72a9097043c6605695ef813a39b5bb81">defer</a> (const <a class="el" href="classBPMNOS_1_1Execution_1_1Token.html">Token</a> *token)</td></tr>
 <tr class="memdesc:a72a9097043c6605695ef813a39b5bb81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defers the decision point of the token, a token at a sequential activity being resolved to its performer token.  <br /></td></tr>
+<tr class="memitem:a5e49468b8d2bd41bd3c659da7433b1cb" id="r_a5e49468b8d2bd41bd3c659da7433b1cb"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="structBPMNOS_1_1Execution_1_1DeferralDecision.html">DeferralDecision</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e49468b8d2bd41bd3c659da7433b1cb">createDecision</a> (const <a class="el" href="structBPMNOS_1_1Execution_1_1DecisionRequest.html">DecisionRequest</a> *request, <a class="el" href="classBPMNOS_1_1Execution_1_1Evaluator.html">Evaluator</a> *evaluator) const</td></tr>
+<tr class="memdesc:a5e49468b8d2bd41bd3c659da7433b1cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the evaluated decision to defer the decision point of the request, nullptr if it may not be deferred, that is if the model states no deferral for it, no reconsideration can come, or the evaluator finds it infeasible.  <br /></td></tr>
 <tr class="memitem:a1d31777effd69c4c5df76043bfef76be" id="r_a1d31777effd69c4c5df76043bfef76be"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d31777effd69c4c5df76043bfef76be">isDeferred</a> (const <a class="el" href="classBPMNOS_1_1Execution_1_1Token.html">Token</a> *token) const</td></tr>
 <tr class="memdesc:a1d31777effd69c4c5df76043bfef76be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the decision point of the token is deferred, a token at a sequential activity being resolved to its performer token.  <br /></td></tr>
 <tr class="memitem:a1cc2fc86bd2affeae954cc8bce788d70" id="r_a1cc2fc86bd2affeae954cc8bce788d70"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1cc2fc86bd2affeae954cc8bce788d70">isAdmissible</a> (const <a class="el" href="classBPMNOS_1_1Model_1_1Deferral.html">BPMNOS::Model::Deferral</a> *deferral) const</td></tr>
@@ -183,7 +186,41 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Deferrals_8h_source.html#l00044">44</a> of file <a class="el" href="Deferrals_8h_source.html">Deferrals.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Deferrals_8h_source.html#l00049">49</a> of file <a class="el" href="Deferrals_8h_source.html">Deferrals.h</a>.</p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a5706257f701065b2c3f4172f46f93f90" name="a5706257f701065b2c3f4172f46f93f90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5706257f701065b2c3f4172f46f93f90">&#9670;&#160;</a></span>Deferrals()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Deferrals::Deferrals </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structBPMNOS_1_1Execution_1_1Observable.html#a08cd1bc9081eb51f7fb6bb20578a355e">Observable::Type</a></td>          <td class="paramname"><span class="paramname"><em>requestType</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">requestType</td><td>The type of the requests whose decision points are deferred: entry, choice or message delivery requests. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00018">18</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
 
 </div>
 </div>
@@ -203,7 +240,30 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00017">17</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00023">23</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a5e49468b8d2bd41bd3c659da7433b1cb" name="a5e49468b8d2bd41bd3c659da7433b1cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e49468b8d2bd41bd3c659da7433b1cb">&#9670;&#160;</a></span>createDecision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="structBPMNOS_1_1Execution_1_1DeferralDecision.html">DeferralDecision</a> &gt; Deferrals::createDecision </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structBPMNOS_1_1Execution_1_1DecisionRequest.html">DecisionRequest</a> *</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classBPMNOS_1_1Execution_1_1Evaluator.html">Evaluator</a> *</td>          <td class="paramname"><span class="paramname"><em>evaluator</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00095">95</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
 
 </div>
 </div>
@@ -230,7 +290,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00148">148</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00170">170</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
 
 </div>
 </div>
@@ -255,7 +315,7 @@ Static Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00055">55</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00069">69</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
 
 </div>
 </div>
@@ -282,7 +342,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00156">156</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00178">178</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
 
 </div>
 </div>
@@ -301,7 +361,7 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00090">90</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00113">113</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
 
 </div>
 </div>
@@ -320,7 +380,7 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00085">85</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00108">108</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
 
 </div>
 </div>
@@ -339,7 +399,7 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00081">81</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00104">104</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
 
 </div>
 </div>
@@ -368,7 +428,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Implements <a class="el" href="classBPMNOS_1_1Execution_1_1Observer.html#abad9b0df1066c6d65efa8040a71d903b">BPMNOS::Execution::Observer</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00028">28</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Deferrals_8cpp_source.html#l00035">35</a> of file <a class="el" href="Deferrals_8cpp_source.html">Deferrals.cpp</a>.</p>
 
 </div>
 </div>

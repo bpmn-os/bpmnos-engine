@@ -362,7 +362,7 @@
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="classBPMNOS_1_1Execution_1_1Deferrals.html" target="_top" xlink:title="The deferred decision points of a decision maker, each held back until a reconsideration.">
+<g id="a_Node000018"><a xlink:href="classBPMNOS_1_1Execution_1_1Deferrals.html" target="_top" xlink:title="The deferred decision points of one kind of decision, each held back until a reconsideration.">
 <polygon fill="white" stroke="#666666" points="457.5,-449.5 339.5,-449.5 339.5,-416 457.5,-416 457.5,-449.5"/>
 <text xml:space="preserve" text-anchor="start" x="347.5" y="-436" font-family="Helvetica,sans-Serif" font-size="10.00">BPMNOS::Execution::</text>
 <text xml:space="preserve" text-anchor="middle" x="398.5" y="-423.25" font-family="Helvetica,sans-Serif" font-size="10.00">Deferrals</text>

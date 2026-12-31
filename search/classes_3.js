@@ -23,9 +23,10 @@ var searchData=
   ['decisiontask_20',['DecisionTask',['../classBPMNOS_1_1Model_1_1DecisionTask.html',1,'BPMNOS::Model']]],
   ['deferral_21',['Deferral',['../classBPMNOS_1_1Model_1_1Deferral.html',1,'BPMNOS::Model']]],
   ['deferral_22',['deferral',['../classXML_1_1bpmnos_1_1deferral.html',1,'XML::bpmnos']]],
-  ['deferrals_23',['Deferrals',['../classBPMNOS_1_1Execution_1_1Deferrals.html',1,'BPMNOS::Execution']]],
-  ['descending_24',['descending',['../structBPMNOS_1_1Execution_1_1descending.html',1,'BPMNOS::Execution']]],
-  ['deviation_25',['Deviation',['../structBPMNOS_1_1Execution_1_1PlaybackController_1_1Deviation.html',1,'BPMNOS::Execution::PlaybackController']]],
-  ['directmessageobserver_26',['DirectMessageObserver',['../classBPMNOS_1_1Execution_1_1DirectMessageObserver.html',1,'BPMNOS::Execution']]],
-  ['dynamicdataprovider_27',['DynamicDataProvider',['../classBPMNOS_1_1Execution_1_1DynamicDataProvider.html',1,'BPMNOS::Execution']]]
+  ['deferraldecision_23',['DeferralDecision',['../structBPMNOS_1_1Execution_1_1DeferralDecision.html',1,'BPMNOS::Execution']]],
+  ['deferrals_24',['Deferrals',['../classBPMNOS_1_1Execution_1_1Deferrals.html',1,'BPMNOS::Execution']]],
+  ['descending_25',['descending',['../structBPMNOS_1_1Execution_1_1descending.html',1,'BPMNOS::Execution']]],
+  ['deviation_26',['Deviation',['../structBPMNOS_1_1Execution_1_1PlaybackController_1_1Deviation.html',1,'BPMNOS::Execution::PlaybackController']]],
+  ['directmessageobserver_27',['DirectMessageObserver',['../classBPMNOS_1_1Execution_1_1DirectMessageObserver.html',1,'BPMNOS::Execution']]],
+  ['dynamicdataprovider_28',['DynamicDataProvider',['../classBPMNOS_1_1Execution_1_1DynamicDataProvider.html',1,'BPMNOS::Execution']]]
 ];

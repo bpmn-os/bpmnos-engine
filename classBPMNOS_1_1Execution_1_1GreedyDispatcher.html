@@ -131,21 +131,21 @@ $(function(){initNavTree('classBPMNOS_1_1Execution_1_1GreedyDispatcher.html','',
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;CandidateCollection Candidates&gt;<br />
-class BPMNOS::Execution::GreedyDispatcher&lt; Candidates &gt;</div><p>Templated on the Candidates type (any CandidateCollection), which it owns by value and constructs by forwarding the constructor arguments. On each dispatch it iterates the reward-ordered candidates for the current state (iterating them evaluates them lazily) and dispatches the best feasible one — the front of the set, unless that front is infeasible. </p>
+class BPMNOS::Execution::GreedyDispatcher&lt; Candidates &gt;</div><p>Templated on the Candidates type (any CandidateCollection), which it owns by value and constructs with the evaluator, its deferrals and the remaining constructor arguments. On each dispatch it iterates the reward-ordered candidates for the current state (iterating them evaluates them lazily) and dispatches the best feasible decision: the front of the set, or the deferral of the decision point of a feasible candidate if deferring is valued higher. A tie goes to acting. The collection passes over the candidates of the decision points deferred. </p>
 
-<p class="definition">Definition at line <a class="el" href="GreedyDispatcher_8h_source.html#l00044">44</a> of file <a class="el" href="GreedyDispatcher_8h_source.html">GreedyDispatcher.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GreedyDispatcher_8h_source.html#l00050">50</a> of file <a class="el" href="GreedyDispatcher_8h_source.html">GreedyDispatcher.h</a>.</p>
 </div>
 <p><code>#include &lt;<a class="el" href="GreedyDispatcher_8h_source.html">GreedyDispatcher.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for BPMNOS::Execution::GreedyDispatcher&lt; Candidates &gt;:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBPMNOS_1_1Execution_1_1GreedyDispatcher__inherit__graph.svg" width="242" height="350"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBPMNOS_1_1Execution_1_1GreedyDispatcher__inherit__graph.svg" width="242" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a4ca8968ea213989b058279b1558e7c74" id="r_a4ca8968ea213989b058279b1558e7c74"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
-<tr class="memitem:a4ca8968ea213989b058279b1558e7c74 template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ca8968ea213989b058279b1558e7c74">GreedyDispatcher</a> (Args &amp;&amp;... args)</td></tr>
+<tr class="memitem:acc9af015411a529cc63f152f657275fd" id="r_acc9af015411a529cc63f152f657275fd"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
+<tr class="memitem:acc9af015411a529cc63f152f657275fd template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc9af015411a529cc63f152f657275fd">GreedyDispatcher</a> (std::shared_ptr&lt; <a class="el" href="classBPMNOS_1_1Execution_1_1Evaluator.html">Evaluator</a> &gt; <a class="el" href="#ae1d121135b65efbaa0433b81b8a48a31">evaluator</a>, Args &amp;&amp;... args)</td></tr>
 <tr class="memitem:a06ec3b4fab882445168277fc0e927245" id="r_a06ec3b4fab882445168277fc0e927245"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="structBPMNOS_1_1Execution_1_1Event.html">Event</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06ec3b4fab882445168277fc0e927245">dispatchEvent</a> (const <a class="el" href="classBPMNOS_1_1Execution_1_1SystemState.html">SystemState</a> *systemState) override</td></tr>
 <tr class="memitem:a6e2697019d31f562e36d209765880a48" id="r_a6e2697019d31f562e36d209765880a48"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e2697019d31f562e36d209765880a48">connect</a> (<a class="el" href="structBPMNOS_1_1Execution_1_1Mediator.html">Mediator</a> *mediator) override</td></tr>
 <tr class="inherit_header pub_methods_classBPMNOS_1_1Execution_1_1EventDispatcher"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classBPMNOS_1_1Execution_1_1EventDispatcher')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classBPMNOS_1_1Execution_1_1EventDispatcher.html">BPMNOS::Execution::EventDispatcher</a></td></tr>
@@ -154,11 +154,15 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
+<tr class="memitem:ae1d121135b65efbaa0433b81b8a48a31" id="r_ae1d121135b65efbaa0433b81b8a48a31"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classBPMNOS_1_1Execution_1_1Evaluator.html">Evaluator</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1d121135b65efbaa0433b81b8a48a31">evaluator</a></td></tr>
+<tr class="memdesc:ae1d121135b65efbaa0433b81b8a48a31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates the deferrals; shared with the candidates.  <br /></td></tr>
+<tr class="memitem:ae005798a9dd0dd9d1c00e2381b3421b3" id="r_ae005798a9dd0dd9d1c00e2381b3421b3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBPMNOS_1_1Execution_1_1Deferrals.html">Deferrals</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae005798a9dd0dd9d1c00e2381b3421b3">deferrals</a></td></tr>
+<tr class="memdesc:ae005798a9dd0dd9d1c00e2381b3421b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The decision points deferred; declared before the candidates, which read them.  <br /></td></tr>
 <tr class="memitem:a74bbccb5bea695e7779693601eaf8c8a" id="r_a74bbccb5bea695e7779693601eaf8c8a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBPMNOS_1_1Execution_1_1Candidates.html">Candidates</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a74bbccb5bea695e7779693601eaf8c8a">candidates</a></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a4ca8968ea213989b058279b1558e7c74" name="a4ca8968ea213989b058279b1558e7c74"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4ca8968ea213989b058279b1558e7c74">&#9670;&#160;</a></span>GreedyDispatcher()</h2>
+<a id="acc9af015411a529cc63f152f657275fd" name="acc9af015411a529cc63f152f657275fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc9af015411a529cc63f152f657275fd">&#9670;&#160;</a></span>GreedyDispatcher()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -173,8 +177,12 @@ template&lt;typename... Args&gt; </div>
         <tr>
           <td class="memname"><a class="el" href="classBPMNOS_1_1Execution_1_1GreedyDispatcher.html">BPMNOS::Execution::GreedyDispatcher</a>&lt; <a class="el" href="classBPMNOS_1_1Execution_1_1Candidates.html">Candidates</a> &gt;::GreedyDispatcher </td>
           <td>(</td>
-          <td class="paramtype">Args &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classBPMNOS_1_1Execution_1_1Evaluator.html">Evaluator</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>evaluator</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">Args &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -184,7 +192,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GreedyDispatcher_8h_source.html#l00047">47</a> of file <a class="el" href="GreedyDispatcher_8h_source.html">GreedyDispatcher.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GreedyDispatcher_8h_source.html#l00053">53</a> of file <a class="el" href="GreedyDispatcher_8h_source.html">GreedyDispatcher.h</a>.</p>
 
 </div>
 </div>
@@ -216,7 +224,7 @@ template&lt;CandidateCollection Candidates&gt; </div>
 
 <p>Reimplemented from <a class="el" href="classBPMNOS_1_1Execution_1_1EventDispatcher.html#ab9dfeb9aa1d4c42db4c2331384f5a16e">BPMNOS::Execution::EventDispatcher</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="GreedyDispatcher_8h_source.html#l00067">67</a> of file <a class="el" href="GreedyDispatcher_8h_source.html">GreedyDispatcher.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GreedyDispatcher_8h_source.html#l00089">89</a> of file <a class="el" href="GreedyDispatcher_8h_source.html">GreedyDispatcher.h</a>.</p>
 
 </div>
 </div>
@@ -247,7 +255,7 @@ template&lt;CandidateCollection Candidates&gt; </div>
 
 <p>Implements <a class="el" href="classBPMNOS_1_1Execution_1_1EventDispatcher.html#a24415427348e581c3633186127552805">BPMNOS::Execution::EventDispatcher</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="GreedyDispatcher_8h_source.html#l00049">49</a> of file <a class="el" href="GreedyDispatcher_8h_source.html">GreedyDispatcher.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GreedyDispatcher_8h_source.html#l00060">60</a> of file <a class="el" href="GreedyDispatcher_8h_source.html">GreedyDispatcher.h</a>.</p>
 
 </div>
 </div>
@@ -274,7 +282,59 @@ template&lt;CandidateCollection Candidates&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GreedyDispatcher_8h_source.html#l00073">73</a> of file <a class="el" href="GreedyDispatcher_8h_source.html">GreedyDispatcher.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GreedyDispatcher_8h_source.html#l00098">98</a> of file <a class="el" href="GreedyDispatcher_8h_source.html">GreedyDispatcher.h</a>.</p>
+
+</div>
+</div>
+<a id="ae005798a9dd0dd9d1c00e2381b3421b3" name="ae005798a9dd0dd9d1c00e2381b3421b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae005798a9dd0dd9d1c00e2381b3421b3">&#9670;&#160;</a></span>deferrals</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;CandidateCollection Candidates&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classBPMNOS_1_1Execution_1_1Deferrals.html">Deferrals</a> <a class="el" href="classBPMNOS_1_1Execution_1_1GreedyDispatcher.html">BPMNOS::Execution::GreedyDispatcher</a>&lt; <a class="el" href="classBPMNOS_1_1Execution_1_1Candidates.html">Candidates</a> &gt;::deferrals</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="GreedyDispatcher_8h_source.html#l00097">97</a> of file <a class="el" href="GreedyDispatcher_8h_source.html">GreedyDispatcher.h</a>.</p>
+
+</div>
+</div>
+<a id="ae1d121135b65efbaa0433b81b8a48a31" name="ae1d121135b65efbaa0433b81b8a48a31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1d121135b65efbaa0433b81b8a48a31">&#9670;&#160;</a></span>evaluator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;CandidateCollection Candidates&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;<a class="el" href="classBPMNOS_1_1Execution_1_1Evaluator.html">Evaluator</a>&gt; <a class="el" href="classBPMNOS_1_1Execution_1_1GreedyDispatcher.html">BPMNOS::Execution::GreedyDispatcher</a>&lt; <a class="el" href="classBPMNOS_1_1Execution_1_1Candidates.html">Candidates</a> &gt;::evaluator</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="GreedyDispatcher_8h_source.html#l00096">96</a> of file <a class="el" href="GreedyDispatcher_8h_source.html">GreedyDispatcher.h</a>.</p>
 
 </div>
 </div>

@@ -1,6 +1,7 @@
 var classBPMNOS_1_1Execution_1_1LocalEvaluator =
 [
     [ "evaluate", "classBPMNOS_1_1Execution_1_1LocalEvaluator.html#a0c781939b26617424fb3fcd0fc822aa3", null ],
+    [ "evaluate", "classBPMNOS_1_1Execution_1_1LocalEvaluator.html#a4b9e00c99bfae2d4003d03f26c05f30e", null ],
     [ "evaluate", "classBPMNOS_1_1Execution_1_1LocalEvaluator.html#a48a4b06ef7e6eff49d7be2fcceff8b53", null ],
     [ "evaluate", "classBPMNOS_1_1Execution_1_1LocalEvaluator.html#af1694a733a2d1ded4c5602b7b36f3d7a", null ],
     [ "getDependencies", "classBPMNOS_1_1Execution_1_1LocalEvaluator.html#af29197581b11c706d04fcc5c708e208b", null ],

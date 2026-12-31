@@ -15,7 +15,8 @@
 <polygon fill="#999999" stroke="none" points="132.62,-134 7.38,-134 7.38,0 132.62,0 132.62,-134"/>
 <text xml:space="preserve" text-anchor="start" x="19" y="-120.5" font-family="Helvetica,sans-Serif" font-size="10.00">BPMNOS::Execution::</text>
 <text xml:space="preserve" text-anchor="start" x="27.25" y="-107.75" font-family="Helvetica,sans-Serif" font-size="10.00">SequentialEntries</text>
-<text xml:space="preserve" text-anchor="start" x="68.5" y="-91" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="11.38" y="-91" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="23.62" y="-91" font-family="Helvetica,sans-Serif" font-size="10.00">requestType</text>
 <text xml:space="preserve" text-anchor="start" x="11.38" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
 <text xml:space="preserve" text-anchor="start" x="23.62" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00">SequentialEntries()</text>
 <text xml:space="preserve" text-anchor="start" x="11.38" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -27,7 +28,8 @@
 <text xml:space="preserve" text-anchor="start" x="11.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
 <text xml:space="preserve" text-anchor="start" x="23.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">evaluateCandidates()</text>
 <polygon fill="#666666" stroke="#666666" points="7.38,-102.5 7.38,-102.5 132.62,-102.5 132.62,-102.5 7.38,-102.5"/>
-<polygon fill="#666666" stroke="#666666" points="7.38,-85.75 7.38,-85.75 132.62,-85.75 132.62,-85.75 7.38,-85.75"/>
+<polygon fill="#666666" stroke="#666666" points="7.38,-85.75 7.38,-85.75 21.62,-85.75 21.62,-85.75 7.38,-85.75"/>
+<polygon fill="#666666" stroke="#666666" points="21.62,-85.75 21.62,-85.75 132.62,-85.75 132.62,-85.75 21.62,-85.75"/>
 <polygon fill="none" stroke="#666666" points="7.38,0 7.38,-134 132.62,-134 132.62,0 7.38,0"/>
 </a>
 </g>

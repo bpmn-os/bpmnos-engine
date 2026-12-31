@@ -2,6 +2,7 @@ var classBPMNOS_1_1Execution_1_1Evaluator =
 [
     [ "~Evaluator", "classBPMNOS_1_1Execution_1_1Evaluator.html#a5d1c73b6a8a233411aae7f772062a2d8", null ],
     [ "evaluate", "classBPMNOS_1_1Execution_1_1Evaluator.html#a4077a46b9297e14fc2ef02adf143427b", null ],
+    [ "evaluate", "classBPMNOS_1_1Execution_1_1Evaluator.html#a60a51a742edf563b7d9823ea36688dfe", null ],
     [ "evaluate", "classBPMNOS_1_1Execution_1_1Evaluator.html#aa50be128c07fedf4f82bdec08181a57d", null ],
     [ "evaluate", "classBPMNOS_1_1Execution_1_1Evaluator.html#aedb6686c58f8c69877f00018b0a395a9", null ],
     [ "getDependencies", "classBPMNOS_1_1Execution_1_1Evaluator.html#a428c379d50e165ae1845f48b0ee91e22", null ],

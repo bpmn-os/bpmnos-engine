@@ -9,6 +9,7 @@ var namespaceBPMNOS_1_1Execution =
     [ "Controller", "classBPMNOS_1_1Execution_1_1Controller.html", "classBPMNOS_1_1Execution_1_1Controller" ],
     [ "Decision", "classBPMNOS_1_1Execution_1_1Decision.html", "classBPMNOS_1_1Execution_1_1Decision" ],
     [ "ChoiceDecision", "structBPMNOS_1_1Execution_1_1ChoiceDecision.html", "structBPMNOS_1_1Execution_1_1ChoiceDecision" ],
+    [ "DeferralDecision", "structBPMNOS_1_1Execution_1_1DeferralDecision.html", "structBPMNOS_1_1Execution_1_1DeferralDecision" ],
     [ "EntryDecision", "structBPMNOS_1_1Execution_1_1EntryDecision.html", "structBPMNOS_1_1Execution_1_1EntryDecision" ],
     [ "MessageDeliveryDecision", "structBPMNOS_1_1Execution_1_1MessageDeliveryDecision.html", "structBPMNOS_1_1Execution_1_1MessageDeliveryDecision" ],
     [ "Deferrals", "classBPMNOS_1_1Execution_1_1Deferrals.html", "classBPMNOS_1_1Execution_1_1Deferrals" ],

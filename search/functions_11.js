@@ -44,7 +44,7 @@ var searchData=
   ['stochasticdataprovider_41',['StochasticDataProvider',['../classBPMNOS_1_1Execution_1_1StochasticDataProvider.html#afdb58d597a65254ea373747d69fa16f3',1,'BPMNOS::Execution::StochasticDataProvider']]],
   ['stod_42',['stod',['../namespaceBPMNOS.html#a87c97555b1c1329b2d0eec225a6b24db',1,'BPMNOS']]],
   ['stoi_43',['stoi',['../namespaceBPMNOS.html#ae2cf5f7750a645381b719d881d3ee89b',1,'BPMNOS']]],
-  ['stop_44',['stop',['../classBPMNOS_1_1Execution_1_1PlaybackController.html#aa0e27e398fd096c3eb892661e5970543',1,'BPMNOS::Execution::PlaybackController']]],
+  ['stop_44',['stop',['../classBPMNOS_1_1Execution_1_1PlaybackController.html#aed472941b1c5bcb97142f5cc7979ae1a',1,'BPMNOS::Execution::PlaybackController']]],
   ['stringify_45',['stringify',['https://bpmn-os.github.io/bpmnpp/classXML_1_1XMLObject.html#a8fd43b17e150338b0779d60e9a3b539a',1,'XML::XMLObject::stringify()'],['../structBPMNOS_1_1Object_1_1Layout.html#a9c7cd4d84c21f2c30aaa1a6267533587',1,'BPMNOS::Object::Layout::stringify()'],['../structBPMNOS_1_1Object.html#ade50b68f499087bc742a1c38381d3b46',1,'BPMNOS::Object::stringify()'],['../structBPMNOS_1_1Schema.html#ae10176137d7493b0a97737a4dafe8c15',1,'BPMNOS::Schema::stringify()']]],
   ['stringregistry_46',['StringRegistry',['../structBPMNOS_1_1StringRegistry.html#a3d8291eae43749d16841b5bb86889128',1,'BPMNOS::StringRegistry::StringRegistry()'],['../structBPMNOS_1_1StringRegistry.html#a27b8fb4349d069d028438d2343eb92e4',1,'BPMNOS::StringRegistry::StringRegistry(const StringRegistry &amp;)=delete']]],
   ['subchoreography_47',['subChoreography',['https://bpmn-os.github.io/bpmnpp/classXML_1_1bpmn_1_1subChoreography.html#a404c70128550a2b4158cd1841535a04b',1,'XML::bpmn::subChoreography']]],
