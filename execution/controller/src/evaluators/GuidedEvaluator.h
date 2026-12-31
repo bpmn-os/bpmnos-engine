@@ -18,6 +18,8 @@ public:
   std::shared_ptr<Evaluation> evaluate(EntryDecision* decision) override;
   std::shared_ptr<Evaluation> evaluate(ChoiceDecision* decision) override;
   std::shared_ptr<Evaluation> evaluate(MessageDeliveryDecision* decision) override;
+  /// Returns the value of the deferral stated by the guidance, null if its condition does not hold or its value is undefined.
+  std::shared_ptr<Evaluation> evaluate(DeferralDecision* decision) override;
 
   std::set<const BPMNOS::Model::Attribute*> getDependencies(EntryDecision* decision) override;
   std::set<const BPMNOS::Model::Attribute*> getDependencies(ChoiceDecision* decision) override;

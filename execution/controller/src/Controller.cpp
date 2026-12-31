@@ -8,6 +8,7 @@ Controller::Controller()
 
 void Controller::connect(Mediator* mediator) {
   mediator->addSubscriber(this,
+    Observable::Type::Event,
     Observable::Type::Message,
     Observable::Type::SequentialPerformerUpdate,
     Observable::Type::DataUpdate,

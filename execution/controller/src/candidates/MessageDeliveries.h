@@ -20,6 +20,7 @@ namespace BPMNOS::Execution {
  */
 class MessageDeliveries : public CachedCandidates< std::weak_ptr<const Token>, std::weak_ptr<const DecisionRequest>, std::weak_ptr<const Message> > {
 public:
+  static constexpr Observable::Type requestType = Observable::Type::MessageDeliveryRequest; ///< The type of the requests the candidates respond to
   MessageDeliveries(std::shared_ptr<Evaluator> evaluator);
   /// The candidates of tokens deferred by the given deferrals are neither evaluated nor yielded while deferred.
   MessageDeliveries(std::shared_ptr<Evaluator> evaluator, const Deferrals& deferrals);

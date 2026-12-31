@@ -18,6 +18,8 @@ public:
   std::shared_ptr<Evaluation> evaluate(EntryDecision* decision) override;
   std::shared_ptr<Evaluation> evaluate(ChoiceDecision* decision) override;
   std::shared_ptr<Evaluation> evaluate(MessageDeliveryDecision* decision) override;
+  /// A deferral is stated by a guidance, which a local evaluation does not consider, so that every deferral is infeasible.
+  std::shared_ptr<Evaluation> evaluate(DeferralDecision* decision) override;
 
   std::set<const BPMNOS::Model::Attribute*> getDependencies(EntryDecision* decision) override;
   std::set<const BPMNOS::Model::Attribute*> getDependencies(ChoiceDecision* decision) override;

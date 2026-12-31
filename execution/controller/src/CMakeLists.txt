@@ -3,6 +3,7 @@ list(APPEND controller_SOURCES
   decisions/EntryDecision.cpp
   decisions/ChoiceDecision.cpp
   decisions/MessageDeliveryDecision.cpp
+  decisions/DeferralDecision.cpp
   Evaluator.cpp
   evaluators/LocalEvaluator.cpp
   evaluators/GuidedEvaluator.cpp
@@ -27,6 +28,7 @@ list(APPEND controller_HEADERS
   decisions/EntryDecision.h
   decisions/ChoiceDecision.h
   decisions/MessageDeliveryDecision.h
+  decisions/DeferralDecision.h
   Evaluator.h
   evaluators/LocalEvaluator.h
   evaluators/GuidedEvaluator.h

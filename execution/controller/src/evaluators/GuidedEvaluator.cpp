@@ -5,6 +5,8 @@
 #include "execution/engine/src/Token.h"
 #include "execution/data/src/DataProvider.h"
 #include "execution/data/src/Scenario.h"
+#include "execution/controller/src/Deferrals.h"
+#include <limits>
 
 using namespace BPMNOS::Execution;
 
@@ -158,6 +160,21 @@ std::shared_ptr<Evaluation> GuidedEvaluator::evaluate(MessageDeliveryDecision* d
   }
 //std::cerr << "Guided evaluation:\n" << extensionElements->messageDeliveryGuidance.value()->getObjective(status,data) << std::endl;
   return std::make_shared<Evaluation>(extensionElements->messageDeliveryGuidance.value()->getObjective(status,data) - evaluation);
+}
+
+std::shared_ptr<Evaluation> GuidedEvaluator::evaluate(DeferralDecision* decision) {
+  auto token = decision->token.lock();
+  assert( token );
+  auto deferral = Deferrals::deferralOf(token.get());
+  if ( !deferral || !deferral->conditionHolds(token->status, *token->data) ) {
+    return nullptr;
+  }
+  auto value = deferral->evaluate(token->status, *token->data);
+  if ( value <= -std::numeric_limits<double>::infinity() ) {
+    // the value of the stated evaluation is undefined
+    return nullptr;
+  }
+  return std::make_shared<Evaluation>(value);
 }
 
 

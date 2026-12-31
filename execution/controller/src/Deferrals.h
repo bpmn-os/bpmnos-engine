@@ -17,9 +17,11 @@ namespace BPMNOS::Execution {
 class SystemState;
 struct DataUpdate;
 class Message;
+class Evaluator;
+struct DeferralDecision;
 
 /**
- * @brief The deferred decision points of a decision maker, each held back until a reconsideration.
+ * @brief The deferred decision points of one kind of decision, each held back until a reconsideration.
  *
  * A decision point is the performer of sequential activities for their entries, a catch event for the delivery of a
  * message, or a decision task for its choice, and is represented by its token: the performer token, the token at the
@@ -35,11 +37,14 @@ class Message;
  * expired withholds nothing and is removed when next met. An installed system state ends every deferral, since none of
  * the deferred tokens exists in it.
  *
- * Whether a decision point is deferred is a choice of a decision maker, which holds the deferrals and subscribes them to
- * the notifications of the engine, and offers a deferral only where its condition holds and a deferral is admissible.
+ * Whether a decision point is deferred is decided by a @ref DeferralDecision, which a dispatcher ranks among the other
+ * decisions. The deferrals create this decision and defer the decision point once the decision is announced.
  */
 class Deferrals : public Observer {
 public:
+  /// @param requestType The type of the requests whose decision points are deferred: entry, choice or message delivery requests.
+  explicit Deferrals(Observable::Type requestType);
+
   /// The deferred requests of a decision point and the deferral of the model holding them back.
   using Entry = std::tuple< std::vector< std::weak_ptr<const DecisionRequest> >, const BPMNOS::Model::Deferral* >;
 
@@ -53,6 +58,12 @@ public:
    * @throws std::runtime_error if the decision point has no pending request or the model states no deferral for it.
    */
   void defer(const Token* token);
+
+  /**
+   * @brief Returns the evaluated decision to defer the decision point of the request, nullptr if it may not be deferred,
+   * that is if the model states no deferral for it, no reconsideration can come, or the evaluator finds it infeasible.
+   */
+  std::shared_ptr<DeferralDecision> createDecision(const DecisionRequest* request, Evaluator* evaluator) const;
 
   /// @brief Returns true if the decision point of the token is deferred, a token at a sequential activity being
   /// resolved to its performer token.
@@ -81,6 +92,7 @@ public:
   static const BPMNOS::Model::Deferral* deferralOf(const Token* token);
 
 private:
+  const Observable::Type requestType;
   std::unordered_map< const Token*, Entry > deferrals;
   const SystemState* systemState = nullptr;
 

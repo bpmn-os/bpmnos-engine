@@ -6,6 +6,7 @@
 #include "decisions/EntryDecision.h"
 #include "decisions/ChoiceDecision.h"
 #include "decisions/MessageDeliveryDecision.h"
+#include "decisions/DeferralDecision.h"
 
 namespace BPMNOS::Execution {
 
@@ -18,6 +19,7 @@ public:
   virtual std::shared_ptr<Evaluation> evaluate(EntryDecision* decision) = 0;
   virtual std::shared_ptr<Evaluation> evaluate(ChoiceDecision* decision) = 0;
   virtual std::shared_ptr<Evaluation> evaluate(MessageDeliveryDecision* decision) = 0;
+  virtual std::shared_ptr<Evaluation> evaluate(DeferralDecision* decision) = 0;
 
   virtual std::set<const BPMNOS::Model::Attribute*> getDependencies(EntryDecision* decision) = 0;
   virtual std::set<const BPMNOS::Model::Attribute*> getDependencies(ChoiceDecision* decision) = 0;

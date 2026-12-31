@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include <limits>
 
 namespace {
 
@@ -117,7 +118,7 @@ const Model::ExtensionElements* extensionElementsOf(const Model::Model& model, c
 
 TEST_CASE( "Deferrals are read at a performer, in a choice guidance and in a message guidance", "[model][deferral]" ) {
   auto model = modelWith({
-    .performer = R"(<bpmnos:deferral condition="count &lt; 3" />)",
+    .performer = R"(<bpmnos:guidance type="entry"><bpmnos:deferral condition="count &lt; 3" /></bpmnos:guidance>)",
     .choice = R"(<bpmnos:deferral condition="time &lt; 10"><bpmnos:parameter name="observable" value="count" /><bpmnos:parameter name="observable" value="time" /></bpmnos:deferral>)",
     .message = R"(<bpmnos:deferral condition="fixed &gt; 0" />)",
     .entry = ""
@@ -184,9 +185,21 @@ TEST_CASE( "Illegal deferrals are refused", "[model][deferral]" ) {
     REQUIRE_THROWS( modelWith({ .performer = "", .choice = R"(<bpmnos:deferral condition="true" /><bpmnos:deferral condition="true" />)", .message = "", .entry = "" }) );
   }
   SECTION( "Two deferrals at one performer" ) {
-    REQUIRE_THROWS( modelWith({ .performer = R"(<bpmnos:deferral condition="true" /><bpmnos:deferral condition="true" />)", .choice = "", .message = "", .entry = "" }) );
+    REQUIRE_THROWS( modelWith({ .performer = R"(<bpmnos:guidance type="entry"><bpmnos:deferral condition="true" /><bpmnos:deferral condition="true" /></bpmnos:guidance>)", .choice = "", .message = "", .entry = "" }) );
   }
-  SECTION( "A deferral in an entry guidance" ) {
+  SECTION( "A deferral at a performer outside a guidance" ) {
+    REQUIRE_THROWS( modelWith({ .performer = R"(<bpmnos:deferral condition="true" />)", .choice = "", .message = "", .entry = "" }) );
+  }
+  SECTION( "Two guidances at one performer" ) {
+    REQUIRE_THROWS( modelWith({ .performer = R"(<bpmnos:guidance type="entry" /><bpmnos:guidance type="entry" />)", .choice = "", .message = "", .entry = "" }) );
+  }
+  SECTION( "A guidance of another type at a performer" ) {
+    REQUIRE_THROWS( modelWith({ .performer = R"(<bpmnos:guidance type="choice"><bpmnos:deferral condition="true" /></bpmnos:guidance>)", .choice = "", .message = "", .entry = "" }) );
+  }
+  SECTION( "A guidance at a performer stating more than a deferral" ) {
+    REQUIRE_THROWS( modelWith({ .performer = R"(<bpmnos:guidance type="entry"><bpmnos:restrictions><bpmnos:restriction id="Restriction_1" expression="count &lt; 3" /></bpmnos:restrictions></bpmnos:guidance>)", .choice = "", .message = "", .entry = "" }) );
+  }
+  SECTION( "A deferral in the entry guidance of an activity" ) {
     REQUIRE_THROWS( modelWith({ .performer = "", .choice = "", .message = "", .entry = R"(<bpmnos:deferral condition="true" />)" }) );
   }
   SECTION( "An observed attribute not in scope" ) {
@@ -202,6 +215,32 @@ TEST_CASE( "Illegal deferrals are refused", "[model][deferral]" ) {
     REQUIRE_THROWS( modelWith({ .performer = "", .choice = "", .message = R"(<bpmnos:deferral condition="true"><bpmnos:parameter name="trigger" value="count" /></bpmnos:deferral>)", .entry = "" }) );
   }
   SECTION( "An assignment as condition" ) {
-    REQUIRE_THROWS( modelWith({ .performer = R"(<bpmnos:deferral condition="count := 1" />)", .choice = "", .message = "", .entry = "" }) );
+    REQUIRE_THROWS( modelWith({ .performer = R"(<bpmnos:guidance type="entry"><bpmnos:deferral condition="count := 1" /></bpmnos:guidance>)", .choice = "", .message = "", .entry = "" }) );
   }
+  SECTION( "An assignment as evaluation" ) {
+    REQUIRE_THROWS( modelWith({ .performer = "", .choice = R"(<bpmnos:deferral condition="true" evaluation="count := 1" />)", .message = "", .entry = "" }) );
+  }
+}
+
+TEST_CASE( "A deferral is evaluated by the expression stated and by zero if none is", "[model][deferral]" ) {
+  auto model = modelWith({
+    .performer = R"(<bpmnos:guidance type="entry"><bpmnos:deferral condition="true" evaluation="2 * count" /></bpmnos:guidance>)",
+    .choice = R"(<bpmnos:deferral condition="true" />)",
+    .message = "",
+    .entry = ""
+  });
+  auto processExtension = extensionElementsOf(*model, "Process_1");
+  auto& registry = processExtension->attributeRegistry;
+  BPMNOS::Status status(registry.statusAttributes.size());
+  BPMNOS::Data data(registry.dataAttributes.size());
+
+  auto& evaluated = processExtension->performerDeferral;
+  data.attributes[registry["count"]->index] = BPMNOS::number(3);
+  REQUIRE( evaluated->evaluate(status, data) == 6 );
+  data.attributes[registry["count"]->index] = std::nullopt;
+  REQUIRE( evaluated->evaluate(status, data) == -std::numeric_limits<double>::infinity() );
+
+  auto& unevaluated = extensionElementsOf(*model, "Choice_1")->choiceGuidance.value()->deferral;
+  REQUIRE( !unevaluated->evaluation );
+  REQUIRE( unevaluated->evaluate(status, data) == 0 );
 }

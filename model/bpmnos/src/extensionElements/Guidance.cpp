@@ -83,7 +83,7 @@ Guidance::Guidance(XML::bpmnos::tGuidance* guidance, const AttributeRegistry& at
   }
   if ( deferrals.size() == 1 ) {
     if ( type == Type::Entry ) {
-      throw std::runtime_error("Guidance: the deferral of entries is stated at the performer, not in an entry guidance");
+      throw std::runtime_error("Guidance: the deferral of entries is stated in the entry guidance of the performer, not of an activity");
     }
     try {
       deferral = std::make_unique<Deferral>(&deferrals.front().get(), attributeRegistry);

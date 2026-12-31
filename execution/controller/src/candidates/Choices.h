@@ -32,6 +32,7 @@ namespace BPMNOS::Execution {
  */
 class Choices : public CachedCandidates< std::weak_ptr<const Token>, std::weak_ptr<const DecisionRequest> > {
 public:
+  static constexpr Observable::Type requestType = Observable::Type::ChoiceRequest; ///< The type of the requests the candidates respond to
   /**
    * @param evaluator The evaluator evaluating every alternative
    * @param bisect The least number of values of a choice searched by bisection, none if only the choices of a

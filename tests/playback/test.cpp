@@ -30,17 +30,7 @@ std::pair< std::map<std::string, size_t>, std::map<double, size_t> > countDecisi
   std::map<double, size_t> times;
   for ( auto& [time, decisions] : controller.getDecisions() ) {
     for ( auto& decision : decisions ) {
-      switch ( decision.kind ) {
-        case Execution::PlaybackController::LoggedDecision::Kind::Entry:
-          kinds["entry"]++;
-          break;
-        case Execution::PlaybackController::LoggedDecision::Kind::Choice:
-          kinds["choice"]++;
-          break;
-        case Execution::PlaybackController::LoggedDecision::Kind::MessageDelivery:
-          kinds["messagedelivery"]++;
-          break;
-      }
+      kinds[decision["decision"].get<std::string>()]++;
       times[(double)time]++;
     }
   }
@@ -118,8 +108,8 @@ SCENARIO( "Reading the decisions of a log recorded by the greedy controller", "[
       AND_THEN( "Every message delivery read names the origin of the message" ) {
         for ( auto& [time, decisions] : controller.getDecisions() ) {
           for ( auto& decision : decisions ) {
-            if ( decision.kind == Execution::PlaybackController::LoggedDecision::Kind::MessageDelivery ) {
-              REQUIRE_FALSE( decision.origin.empty() );
+            if ( decision["decision"] == "messagedelivery" ) {
+              REQUIRE_FALSE( decision["message"]["origin"].get<std::string>().empty() );
             }
           }
         }
@@ -157,9 +147,9 @@ SCENARIO( "Reading the decisions of a log recorded by the greedy controller", "[
         REQUIRE( readTimes == loggedTimes );
         for ( auto& [time, decisions] : controller.getDecisions() ) {
           for ( auto& decision : decisions ) {
-            if ( decision.kind == Execution::PlaybackController::LoggedDecision::Kind::Choice ) {
-              REQUIRE( decision.nodeId == "Activity_1" );
-              REQUIRE( decision.choices.size() == 1 );
+            if ( decision["decision"] == "choice" ) {
+              REQUIRE( decision["nodeId"] == "Activity_1" );
+              REQUIRE( decision["choices"].size() == 1 );
             }
           }
         }
@@ -193,11 +183,11 @@ SCENARIO( "Reading the decisions of a log recorded by the greedy controller", "[
       REQUIRE( decisions.begin()->second.size() == 1 );
       auto& atTwo = decisions.at(BPMNOS::number(2));
       REQUIRE( atTwo.size() == 2 );
-      REQUIRE( atTwo[0].kind == Execution::PlaybackController::LoggedDecision::Kind::Choice );
-      REQUIRE( atTwo[0].choices["x"] == 1 );
-      REQUIRE( atTwo[1].kind == Execution::PlaybackController::LoggedDecision::Kind::MessageDelivery );
-      REQUIRE( atTwo[1].origin == "D" );
-      REQUIRE( atTwo[1].sender == "J" );
+      REQUIRE( atTwo[0]["decision"] == "choice" );
+      REQUIRE( atTwo[0]["choices"]["x"] == 1 );
+      REQUIRE( atTwo[1]["decision"] == "messagedelivery" );
+      REQUIRE( atTwo[1]["message"]["origin"] == "D" );
+      REQUIRE( atTwo[1]["message"]["header"]["sender"] == "J" );
     }
   }
 }

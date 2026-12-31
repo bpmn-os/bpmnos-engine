@@ -26,6 +26,7 @@
   <xsd:element name="deferral" type="tDeferral"/>
   <xsd:complexType name="tDeferral">
     <xsd:attribute name="condition" type="xsd:string" use="required"/>
+    <xsd:attribute name="evaluation" type="xsd:string"/>
     <xsd:sequence>
       <xsd:element ref="parameter" minOccurs="0" maxOccurs="unbounded"/>
     </xsd:sequence>

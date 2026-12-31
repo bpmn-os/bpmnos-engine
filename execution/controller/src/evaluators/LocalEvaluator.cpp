@@ -161,6 +161,10 @@ std::shared_ptr<Evaluation> LocalEvaluator::evaluate(MessageDeliveryDecision* de
   return std::make_shared<Evaluation>(extensionElements->getObjective(status,data) - evaluation);
 }
 
+std::shared_ptr<Evaluation> LocalEvaluator::evaluate([[maybe_unused]] DeferralDecision* decision) {
+  return nullptr;
+}
+
 
 std::set<const BPMNOS::Model::Attribute*> LocalEvaluator::getDependencies(EntryDecision* decision) {
   std::set<const BPMNOS::Model::Attribute*> dependencies;

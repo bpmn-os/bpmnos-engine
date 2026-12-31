@@ -213,7 +213,7 @@ int main(int argc, char* argv[]) {
   std::cout << "Decisions: " << controller.getDispatched() << " of " << controller.jsonify()["decisions"].get<size_t>() << " dispatched" << std::endl;
   std::cout << "Deviations: " << controller.getDeviations().size() << std::endl;
   if (auto& mismatch = controller.getMismatch()) {
-    std::cout << "Playback: mismatch at time " << (double)mismatch->time << ", " << mismatch->reason << ": " << BPMNOS::Execution::PlaybackController::jsonify(*mismatch->decision).dump() << std::endl;
+    std::cout << "Playback: mismatch at time " << (double)mismatch->time << ", " << mismatch->reason << ": " << mismatch->decision->dump() << std::endl;
   }
   else if (controller.isComplete()) {
     std::cout << "Playback: complete" << std::endl;

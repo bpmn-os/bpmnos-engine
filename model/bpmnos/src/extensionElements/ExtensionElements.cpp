@@ -150,7 +150,7 @@ ExtensionElements::ExtensionElements(XML::bpmn::tBaseElement* baseElement, const
   }
 
   // the deferral of the entries of the sequential activities of the performer the node declares, stated in the
-  // extension elements of its performer element and evaluated on the performer token with the attributes of the node,
+  // entry guidance of its performer element and evaluated on the performer token with the attributes of the node,
   // which is read whether or not the node has extension elements of its own
   auto readPerformerDeferral = [this, baseElement](const std::vector< std::reference_wrapper<XML::bpmn::tResourceRole> >& resources) {
     for ( auto& resource : resources ) {
@@ -158,16 +158,35 @@ ExtensionElements::ExtensionElements(XML::bpmn::tBaseElement* baseElement, const
       if ( !performer || !performer->name.has_value() || performer->name.value().get().value.value != "Sequential" || !performer->extensionElements.has_value() ) {
         continue;
       }
-      auto deferrals = performer->extensionElements->get().getChildren<XML::bpmnos::tDeferral>();
+      auto id = (std::string)baseElement->id.value().get().value;
+      if ( !performer->extensionElements->get().getChildren<XML::bpmnos::tDeferral>().empty() ) {
+        throw std::runtime_error("ExtensionElements: the deferral at the performer of '" + id + "' must be stated in an entry guidance");
+      }
+      auto guidances = performer->extensionElements->get().getChildren<XML::bpmnos::tGuidance>();
+      if ( guidances.empty() ) {
+        continue;
+      }
+      if ( guidances.size() > 1 ) {
+        throw std::runtime_error("ExtensionElements: more than one guidance at the performer of '" + id + "'");
+      }
+      XML::bpmnos::tGuidance& guidance = guidances.front().get();
+      if ( guidance.type.value.value != "entry" ) {
+        throw std::runtime_error("ExtensionElements: the guidance at the performer of '" + id + "' must be of type 'entry'");
+      }
+      // the entries themselves are guided at the activities, so that anything but a deferral would have no effect here
+      if ( guidance.attributes.has_value() || guidance.operators.has_value() || guidance.restrictions.has_value() ) {
+        throw std::runtime_error("ExtensionElements: the guidance at the performer of '" + id + "' may only state a deferral");
+      }
+      auto deferrals = guidance.getChildren<XML::bpmnos::tDeferral>();
       if ( deferrals.size() > 1 ) {
-        throw std::runtime_error("ExtensionElements: more than one deferral at the performer of '" + (std::string)baseElement->id.value().get().value + "'");
+        throw std::runtime_error("ExtensionElements: more than one deferral at the performer of '" + id + "'");
       }
       if ( deferrals.size() == 1 ) {
         try {
           performerDeferral = std::make_unique<Deferral>(&deferrals.front().get(), attributeRegistry);
         }
         catch ( const std::exception& error ) {
-          throw std::runtime_error("ExtensionElements: illegal deferral at the performer of '" + (std::string)baseElement->id.value().get().value + "'\n" + error.what());
+          throw std::runtime_error("ExtensionElements: illegal deferral at the performer of '" + id + "'\n" + error.what());
         }
       }
     }

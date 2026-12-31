@@ -1,4 +1,5 @@
 #include "Deferrals.h"
+#include "decisions/DeferralDecision.h"
 #include "execution/engine/src/SystemState.h"
 #include "execution/engine/src/StateMachine.h"
 #include "execution/engine/src/DataUpdate.h"
@@ -14,15 +15,21 @@
 
 using namespace BPMNOS::Execution;
 
+Deferrals::Deferrals(Observable::Type requestType)
+  : requestType(requestType)
+{
+}
+
 void Deferrals::connect(Notifier* notifier) {
   notifier->addSubscriber(this,
-    Observable::Type::EntryRequest,
-    Observable::Type::ChoiceRequest,
-    Observable::Type::MessageDeliveryRequest,
-    Observable::Type::Message,
+    requestType,
+    Observable::Type::Event,
     Observable::Type::DataUpdate,
     Observable::Type::SystemState
   );
+  if ( requestType == Observable::Type::MessageDeliveryRequest ) {
+    notifier->addSubscriber(this, Observable::Type::Message);
+  }
 }
 
 void Deferrals::notice(const Observable* observable) {
@@ -31,6 +38,13 @@ void Deferrals::notice(const Observable* observable) {
       // none of the deferred tokens exists in an installed state
       systemState = static_cast<const SystemState*>(observable);
       deferrals.clear();
+      break;
+    case Observable::Type::Event:
+      if ( auto decision = static_cast<const Event*>(observable)->is<DeferralDecision>() ) {
+        if ( auto request = decision->request.lock(); request && request->type == requestType ) {
+          defer(request->token);
+        }
+      }
       break;
     case Observable::Type::EntryRequest:
     case Observable::Type::ChoiceRequest:
@@ -78,6 +92,15 @@ void Deferrals::defer(const Token* token) {
   deferrals.insert_or_assign(point, Entry{ std::move(requests), deferral });
 }
 
+std::shared_ptr<DeferralDecision> Deferrals::createDecision(const DecisionRequest* request, Evaluator* evaluator) const {
+  auto deferral = deferralOf(decisionPoint(request->token));
+  if ( !deferral || !isAdmissible(deferral) ) {
+    return nullptr;
+  }
+  auto decision = std::make_shared<DeferralDecision>(request, evaluator);
+  return decision->evaluate() ? decision : nullptr;
+}
+
 bool Deferrals::isDeferred(const Token* token) const {
   return !deferrals.empty() && deferrals.contains(decisionPoint(token));
 }
@@ -102,7 +125,6 @@ void Deferrals::message(const Message* message) {
     auto request = std::get<0>(entry).front().lock();
     return
       request &&
-      request->type == Observable::Type::MessageDeliveryRequest &&
       std::ranges::contains(recipientCandidates, token->node) &&
       message->matches(static_cast<const MessageDeliveryRequest*>(request.get())->recipientHeader)
     ;

@@ -2,6 +2,8 @@
 #include "decisions/EntryDecision.h"
 #include "decisions/ChoiceDecision.h"
 #include "decisions/MessageDeliveryDecision.h"
+#include "decisions/DeferralDecision.h"
+#include "Deferrals.h"
 #include "execution/data/src/Scenario.h"
 #include "execution/data/src/DataProvider.h"
 #include "execution/engine/src/SystemState.h"
@@ -60,37 +62,32 @@ PlaybackController::PlaybackController(const nlohmann::ordered_json& log, std::s
       continue;
     }
 
-    LoggedDecision decision;
-    decision.time = time;
     auto kind = field(event, "decision");
-    if ( kind == "entry" ) {
-      decision.kind = LoggedDecision::Kind::Entry;
-    }
-    else if ( kind == "choice" ) {
-      decision.kind = LoggedDecision::Kind::Choice;
+    if ( kind == "choice" ) {
       if ( !event.contains("choices") || !event.at("choices").is_object() ) {
         throw std::runtime_error("PlaybackController: choice without field 'choices'");
       }
-      decision.choices = event.at("choices");
     }
     else if ( kind == "messagedelivery" ) {
-      decision.kind = LoggedDecision::Kind::MessageDelivery;
       if ( !event.contains("message") || !event.at("message").is_object() ) {
         throw std::runtime_error("PlaybackController: message delivery without field 'message'");
       }
-      decision.message = event.at("message");
-      decision.origin = field(decision.message, "origin");
-      if ( decision.message.contains("header") && decision.message.at("header").contains("sender") && decision.message.at("header").at("sender").is_string() ) {
-        decision.sender = decision.message.at("header").at("sender").get<std::string>();
-      }
+      field(event.at("message"), "origin");
     }
-    else {
+    else if ( kind != "entry" && kind != "deferral" ) {
       throw std::runtime_error("PlaybackController: decision of unknown kind '" + kind + "'");
     }
-    decision.processId = field(event, "processId");
-    decision.instanceId = field(event, "instanceId");
-    decision.nodeId = field(event, "nodeId");
+    field(event, "processId");
+    field(event, "instanceId");
+    field(event, "nodeId");
 
+    auto decision = event;
+    if ( time == std::numeric_limits<BPMNOS::number>::lowest() ) {
+      decision["time"] = nullptr;
+    }
+    else {
+      decision["time"] = (double)time;
+    }
     decisions[time].push_back(std::move(decision));
   }
 
@@ -103,7 +100,7 @@ PlaybackController::PlaybackController(const nlohmann::ordered_json& log, std::s
   dispatched.assign(sequence.size(), false);
 }
 
-const std::map< BPMNOS::number, std::vector<PlaybackController::LoggedDecision> >& PlaybackController::getDecisions() const {
+const std::map< BPMNOS::number, std::vector<nlohmann::ordered_json> >& PlaybackController::getDecisions() const {
   return decisions;
 }
 
@@ -123,49 +120,18 @@ bool PlaybackController::isComplete() const {
   return !mismatch && dispatchedCount == sequence.size();
 }
 
-nlohmann::ordered_json PlaybackController::jsonify(const LoggedDecision& decision) {
-  nlohmann::ordered_json jsonObject;
-  switch ( decision.kind ) {
-    case LoggedDecision::Kind::Entry:
-      jsonObject["decision"] = "entry";
-      break;
-    case LoggedDecision::Kind::Choice:
-      jsonObject["decision"] = "choice";
-      break;
-    case LoggedDecision::Kind::MessageDelivery:
-      jsonObject["decision"] = "messagedelivery";
-      break;
-  }
-  jsonObject["processId"] = decision.processId;
-  jsonObject["instanceId"] = decision.instanceId;
-  jsonObject["nodeId"] = decision.nodeId;
-  if ( decision.kind == LoggedDecision::Kind::Choice ) {
-    jsonObject["choices"] = decision.choices;
-  }
-  else if ( decision.kind == LoggedDecision::Kind::MessageDelivery ) {
-    jsonObject["message"] = decision.message;
-  }
-  if ( decision.time == std::numeric_limits<BPMNOS::number>::lowest() ) {
-    jsonObject["time"] = nullptr;
-  }
-  else {
-    jsonObject["time"] = (double)decision.time;
-  }
-  return jsonObject;
-}
-
 nlohmann::ordered_json PlaybackController::jsonify() const {
   nlohmann::ordered_json jsonObject;
   jsonObject["decisions"] = sequence.size();
   jsonObject["dispatched"] = dispatchedCount;
   jsonObject["deviations"] = nlohmann::ordered_json::array();
   for ( auto& deviation : deviations ) {
-    auto deviationObject = jsonify(*deviation.decision);
+    auto deviationObject = *deviation.decision;
     deviationObject["dispatchedAt"] = (double)deviation.time;
     jsonObject["deviations"].push_back(deviationObject);
   }
   if ( mismatch ) {
-    auto mismatchObject = jsonify(*mismatch->decision);
+    auto mismatchObject = *mismatch->decision;
     mismatchObject["foundAt"] = (double)mismatch->time;
     mismatchObject["reason"] = mismatch->reason;
     jsonObject["mismatch"] = mismatchObject;
@@ -192,7 +158,7 @@ const BPMN::Node* PlaybackController::findNode(const SystemState* systemState, c
   return found;
 }
 
-std::string PlaybackController::performerKey(const SystemState* systemState, const LoggedDecision& decision, const BPMN::Node* node) {
+std::string PlaybackController::performerKey(const SystemState* systemState, const nlohmann::ordered_json& decision, const BPMN::Node* node) {
   auto performer = node->as<BPMN::FlowNode>()->parent->as<BPMNOS::Model::SequentialAdHocSubProcess>()->performer;
 
   // returns true if the scope lies within the performer
@@ -207,7 +173,7 @@ std::string PlaybackController::performerKey(const SystemState* systemState, con
 
   // the instance of the decision is the instance of the performer, followed by the disambiguations of the event
   // subprocesses and multi-instance activities within the performer, which are removed
-  std::string instance = decision.instanceId;
+  auto instance = decision.at("instanceId").get<std::string>();
   for ( auto position = instance.rfind(StateMachine::delimiters[0]); position != std::string::npos; position = instance.rfind(StateMachine::delimiters[0]) ) {
     auto disambiguation = instance.substr(position + 1);
     auto scope = findNode(systemState, disambiguation.substr(0, disambiguation.rfind(StateMachine::delimiters[1])));
@@ -219,23 +185,48 @@ std::string PlaybackController::performerKey(const SystemState* systemState, con
   return instance + "/" + performer->id;
 }
 
-std::shared_ptr<Event> PlaybackController::stop(const LoggedDecision* decision, BPMNOS::number time, std::string reason) {
+std::shared_ptr<Event> PlaybackController::stop(const nlohmann::ordered_json* decision, BPMNOS::number time, std::string reason) {
   mismatch = Mismatch{ decision, time, std::move(reason) };
   // the objective of a run deviating from the log validates nothing, so that the run ends
   return std::make_shared<TerminationEvent>();
 }
 
-std::shared_ptr<Decision> PlaybackController::createDecision(const SystemState* systemState, const LoggedDecision& decision) {
+std::shared_ptr<Decision> PlaybackController::createDecision(const SystemState* systemState, const nlohmann::ordered_json& decision) {
+  auto& kind = decision.at("decision").get_ref<const std::string&>();
+  auto& processId = decision.at("processId").get_ref<const std::string&>();
+  auto& instanceId = decision.at("instanceId").get_ref<const std::string&>();
+  auto& nodeId = decision.at("nodeId").get_ref<const std::string&>();
+
   // returns true if the token is the deciding token the log states
-  auto isDeciding = [&decision](const Token* token) {
+  auto isDeciding = [&](const Token* token) {
     return
-      token->node->id == decision.nodeId &&
-      token->owner->root->scope->id == decision.processId &&
-      BPMNOS::to_string(token->getInstanceId(),STRING) == decision.instanceId
+      token->node->id == nodeId &&
+      ( token->owner->root ? token->owner->root->scope : token->node )->id == processId &&
+      BPMNOS::to_string(token->getInstanceId(),STRING) == instanceId
     ;
   };
 
-  if ( decision.kind == LoggedDecision::Kind::Entry ) {
+  if ( kind == "deferral" ) {
+    // the token stated represents the decision point, one of whose pending requests is deferred
+    auto find = [&](auto& pendingDecisions) -> std::shared_ptr<Decision> {
+      for ( auto& [token_ptr, request_ptr] : pendingDecisions ) {
+        auto token = token_ptr.lock();
+        auto request = request_ptr.lock();
+        if ( token && request && isDeciding(Deferrals::decisionPoint(token.get())) ) {
+          return std::make_shared<DeferralDecision>(request.get(), evaluator.get());
+        }
+      }
+      return nullptr;
+    };
+    if ( auto deferral = find(systemState->pendingEntryDecisions) ) {
+      return deferral;
+    }
+    if ( auto deferral = find(systemState->pendingChoiceDecisions) ) {
+      return deferral;
+    }
+    return find(systemState->pendingMessageDeliveryDecisions);
+  }
+  else if ( kind == "entry" ) {
     for ( auto& [token_ptr, request_ptr] : systemState->pendingEntryDecisions ) {
       auto token = token_ptr.lock();
       auto request = request_ptr.lock();
@@ -244,20 +235,21 @@ std::shared_ptr<Decision> PlaybackController::createDecision(const SystemState* 
       }
     }
   }
-  else if ( decision.kind == LoggedDecision::Kind::Choice ) {
+  else if ( kind == "choice" ) {
     for ( auto& [token_ptr, request_ptr] : systemState->pendingChoiceDecisions ) {
       auto token = token_ptr.lock();
       auto request = request_ptr.lock();
       if ( token && request && isDeciding(token.get()) ) {
         // the values are given by attribute name and are taken in the order of the choices of the decision task
         auto extensionElements = token->node->extensionElements->as<BPMNOS::Model::ExtensionElements>();
+        auto& choices = decision.at("choices");
         std::vector<BPMNOS::number> values;
         for ( auto& choice : extensionElements->choices ) {
           auto& name = choice->attribute->name;
-          if ( !decision.choices.contains(name) ) {
+          if ( !choices.contains(name) ) {
             return nullptr;
           }
-          auto& value = decision.choices.at(name);
+          auto& value = choices.at(name);
           if ( value.is_string() ) {
             values.push_back( BPMNOS::to_number(value.get<std::string>(), STRING) );
           }
@@ -273,6 +265,8 @@ std::shared_ptr<Decision> PlaybackController::createDecision(const SystemState* 
     }
   }
   else {
+    auto& loggedMessage = decision.at("message");
+    auto& origin = loggedMessage.at("origin").get_ref<const std::string&>();
     for ( auto& [token_ptr, request_ptr] : systemState->pendingMessageDeliveryDecisions ) {
       auto token = token_ptr.lock();
       auto request = request_ptr.lock();
@@ -283,7 +277,7 @@ std::shared_ptr<Decision> PlaybackController::createDecision(const SystemState* 
       for ( auto& message : systemState->messages ) {
         if (
           message->state != Message::State::CREATED ||
-          message->origin->id != decision.origin ||
+          message->origin->id != origin ||
           !std::ranges::contains(senderCandidates, message->origin) ||
           !message->matches(request->recipientHeader)
         ) {
@@ -292,15 +286,15 @@ std::shared_ptr<Decision> PlaybackController::createDecision(const SystemState* 
         // the message agrees with the header and the content the log states
         auto messageObject = message->jsonify();
         bool agrees = true;
-        if ( decision.message.contains("header") ) {
-          auto& header = decision.message.at("header");
+        if ( loggedMessage.contains("header") ) {
+          auto& header = loggedMessage.at("header");
           for ( auto it = header.begin(); it != header.end(); ++it ) {
             if ( !it.value().is_null() && ( !messageObject["header"].contains(it.key()) || messageObject["header"][it.key()] != it.value() ) ) {
               agrees = false;
             }
           }
         }
-        if ( decision.message.contains("content") && messageObject["content"] != decision.message.at("content") ) {
+        if ( loggedMessage.contains("content") && messageObject["content"] != loggedMessage.at("content") ) {
           agrees = false;
         }
         if ( agrees ) {
@@ -327,14 +321,13 @@ std::shared_ptr<Event> PlaybackController::dispatchEvent(const SystemState* syst
     // it, so that the time of a decision, as a solver may state it inexactly, is rounded to the nearest of
     // them, a time before the start of the run and a decision without a time being scheduled at the start.
     scheduled.reserve(sequence.size());
-    for ( auto decision : sequence ) {
-      if ( decision->time <= now ) {
-        scheduled.push_back(now);
+    for ( auto& [time, decisionsAtTime] : decisions ) {
+      auto scheduledTime = now;
+      if ( time > now ) {
+        auto ticks = std::round( (double)(time - now) / (double)ClockTickEvent::clockTick );
+        scheduledTime = now + BPMNOS::number(ticks * (double)ClockTickEvent::clockTick);
       }
-      else {
-        auto ticks = std::round( (double)(decision->time - now) / (double)ClockTickEvent::clockTick );
-        scheduled.push_back( now + BPMNOS::number(ticks * (double)ClockTickEvent::clockTick) );
-      }
+      scheduled.insert(scheduled.end(), decisionsAtTime.size(), scheduledTime);
     }
   }
 
@@ -345,9 +338,11 @@ std::shared_ptr<Event> PlaybackController::dispatchEvent(const SystemState* syst
       continue;
     }
     auto& decision = *sequence[i];
+    auto& kind = decision.at("decision").get_ref<const std::string&>();
+    auto& nodeId = decision.at("nodeId").get_ref<const std::string&>();
 
-    if ( decision.kind == LoggedDecision::Kind::Entry ) {
-      auto node = findNode(systemState, decision.nodeId);
+    if ( kind == "entry" ) {
+      auto node = findNode(systemState, nodeId);
       if ( !node || !BPMNOS::Model::Model::isSequentialActivity(node) ) {
         return stop(&decision, now, "entry of an activity whose entry is not decided");
       }
@@ -359,12 +354,12 @@ std::shared_ptr<Event> PlaybackController::dispatchEvent(const SystemState* syst
 
     auto event = createDecision(systemState, decision);
     if ( !event ) {
-      if ( decision.kind == LoggedDecision::Kind::Choice ) {
+      if ( kind == "choice" ) {
         // a choice whose request is pending but which lacks the value of a choice attribute is never dispatched
-        auto node = findNode(systemState, decision.nodeId);
+        auto node = findNode(systemState, nodeId);
         if ( node ) {
           for ( auto& choice : node->extensionElements->as<BPMNOS::Model::ExtensionElements>()->choices ) {
-            if ( !decision.choices.contains(choice->attribute->name) ) {
+            if ( !decision.at("choices").contains(choice->attribute->name) ) {
               return stop(&decision, now, "choice without value of attribute '" + choice->attribute->name + "'");
             }
           }
@@ -381,7 +376,7 @@ std::shared_ptr<Event> PlaybackController::dispatchEvent(const SystemState* syst
 
     dispatched[i] = true;
     dispatchedCount++;
-    if ( decision.time != std::numeric_limits<BPMNOS::number>::lowest() && now > scheduled[i] ) {
+    if ( !decision.at("time").is_null() && now > scheduled[i] ) {
       // the decision is not dispatched at the time it is scheduled at
       deviations.push_back( Deviation{ &decision, now } );
     }
